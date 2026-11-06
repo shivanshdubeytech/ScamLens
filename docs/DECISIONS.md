@@ -12,3 +12,9 @@
 - **Decision:** Adopt an API-first architecture using FastAPI to expose `/api/predict` and `/api/health`. Frontend will be a standalone React client communicating exclusively via JSON. Contracts specify character bounds (max 1000 chars) and zero payload persistence for privacy.
 - **Consequences:** Frontend and backend can be developed, tested, and deployed independently (Vercel for frontend, Hugging Face Spaces/Render for backend) with strict adherence to privacy (NFR2).
 
+## ADR 003: Curation of Regional Indian Dataset with Hard Negatives
+- **Date:** 2026-11-06
+- **Context:** Benchmark datasets (UCI) contain solely English texts from 2012 UK/US contexts and lack modern Indian fraud modalities (UPI cashback, electricity cuts, SBI YONO KYC) and code-mixed Hinglish. Training exclusively on UCI leads to severe false negatives in India.
+- **Decision:** Manually curate 215 Indian messages (155 scams, 60 safe) spanning 6 fraud categories and 5 legitimate transactional categories in both English and Hinglish. Crucially include "hard negatives" (real bank OTPs, real delivery tracking, real utility receipts).
+- **Consequences:** Provides essential lexical coverage for Hinglish tokens (`bijli`, `turant`, `khatre`, `khata`) while preventing the model from falsely associating common financial tokens (`OTP`, `Rs`, `debit`) exclusively with scams.
+

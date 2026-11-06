@@ -12,4 +12,7 @@
 - **Class Imbalance in Fraud Detection:** In datasets with an 86.6% safe majority, standard accuracy is misleading because a dummy model guessing "safe" every time misses 100% of scams.
 - **Data Standardization at Ingestion:** Normalizing third-party labels (`ham`/`spam` -> `safe`/`scam`) early creates a consistent schema across disparate data sources.
 - **Benchmark Limitations:** Standard public datasets (like UCI) lack modern geographic domain features (e.g., UPI, KYC, Hinglish), directly proving the need for domain-specific dataset curation.
+- **Threat Diversity in NLP:** Fraud detection systems require representative samples across distinct fraud vectors (utility disconnection, fake KYC, cashback lures) rather than homogenous spam phrases.
+- **Code-Mixed Phrasing (Hinglish):** Explicitly annotating Romanized Hindi tokens ensures vectorizers capture regional urgency words (`turant`, `kat`, `khatre`) rather than discarding them as out-of-vocabulary noise.
+- **Counterbalancing with Hard Negatives:** Pairing high-risk scam categories with legitimate institutional alerts (e.g. real transaction OTPs alongside fake OTP traps) prevents classifiers from falsely flagging every banking alert.
 

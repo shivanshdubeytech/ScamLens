@@ -34,7 +34,7 @@ This document breaks down the ScamLens project into manageable, focused tasks (3
 - **Concepts learned:** Data ingestion, exploratory data analysis (EDA), class imbalance analysis.
 - **Docs to update:** `docs/DATASET.md`, `LEARNING.md`.
 
-### Task M1.2: Curation & Labelling of Indian-Context Messages
+### Task M1.2: Curation & Labelling of Indian-Context Messages [COMPLETED]
 - **Description:** Collect/write at least 150 Indian-context scam messages (fake KYC update, electricity disconnection, lottery/Kaun Banega Crorepati, UPI QR refund, part-time Telegram job, fake parcel customs) and at least 50 genuine Indian alerts (real bank debit OTPs, courier tracking, utility bills) in English and Hinglish.
 - **Done when:** `data/raw/indian_scam_messages.csv` contains at least 200 validated rows with columns: `text`, `label`, `category`, and `language` (en/hinglish), manually verified for labeling consistency.
 - **Concepts learned:** Data annotation guidelines, domain-specific threat patterns, handling code-mixed text (Hinglish).

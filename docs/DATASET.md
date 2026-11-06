@@ -35,7 +35,43 @@ This document records the provenance, schemas, class distributions, and known bi
 
 ---
 
-## 2. Indian Scam & Genuine Messages (Planned for M1.2)
-- **Target File:** `data/raw/indian_scam_messages.csv`
-- **Target Size:** $\ge 200$ rows ($\ge 150$ Indian scams, $\ge 50$ genuine Indian transactional alerts/OTPs).
-- **Target Languages:** English & Hinglish.
+## 2. Indian Scam & Genuine Messages (Curated)
+- **File location:** `data/raw/indian_scam_messages.csv`
+- **Total records:** 215
+- **Columns:**
+  - `text` (string): Verbatim message text.
+  - `label` (string): `scam` or `safe`.
+  - `category` (string): Fraud or transactional theme.
+  - `language` (string): `en` (English) or `hinglish` (Romanized Hindi).
+  - `source` (string): `curated_indian`.
+
+### 2.1 Category Breakdown:
+| Label | Category | Count | Primary Themes / Patterns |
+|-------|----------|-------|---------------------------|
+| `scam` | `kyc_bank` | 41 | Fake SBI YONO, HDFC, ICICI PAN/Aadhaar freeze threats, reward point expiry |
+| `scam` | `electricity` | 26 | Tonight 9:30 PM power cutoff threats, fake junior engineer phone numbers |
+| `scam` | `job_offer` | 24 | Part-time YouTube video liking, daily Rs 3000-5000, Telegram task fraud |
+| `scam` | `parcel_customs` | 22 | India Post/FedEx fake detention fees, customs drug seizure coercion |
+| `scam` | `lottery_kbc` | 21 | KBC WhatsApp lucky draw, Jio car prize, Rs 25 Lakh fake claims |
+| `scam` | `upi_cashback` | 21 | PhonePe/GPay scratch card scams, fake QR collect requests |
+| **Total Scam** | | **155** | |
+| `safe` | `bank_otp` | 15 | Real HDFC, SBI, ICICI transaction OTPs with "Do not share" warnings |
+| `safe` | `bank_alert` | 15 | Real Swiggy/Zomato debit alerts, salary credits, ATM withdrawals |
+| `safe` | `delivery_tracking` | 15 | Real Amazon, Flipkart, Blinkit, Delhivery out-for-delivery notifications |
+| `safe` | `utility_receipt` | 8 | Genuine BSES, Tata Power, Airtel postpaid bill payment receipts |
+| `safe` | `gov_service` | 7 | Real CoWIN certificates, EPFO deposits, official Parivahan challans |
+| **Total Safe** | | **60** | |
+| **Total Dataset** | | **215** | |
+
+### 2.2 Language Distribution:
+| Language | Scam | Safe | Total |
+|----------|------|------|-------|
+| English (`en`) | 83 | 40 | 123 |
+| Hinglish (`hinglish`) | 72 | 20 | 92 |
+| **Total** | **155** | **60** | **215** |
+
+### 2.3 Annotation & Quality Guidelines:
+1. **Verbatim Authenticity:** Messages mirror real fraudulent SMS and WhatsApp campaigns documented by RBI, CERT-In, and state police cyber cells.
+2. **Hard Negatives:** Every high-risk scam category is counterbalanced with genuine institutional alerts to prevent keyword-overfitting (e.g. real OTPs alongside fake OTP traps).
+3. **Deduplication:** Text strings are strictly unique, stripped of trailing whitespaces.
+

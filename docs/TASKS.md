@@ -18,7 +18,7 @@ This document breaks down the ScamLens project into manageable, focused tasks (3
 - **Concepts learned:** Python packaging, dependency pinning, reproducible dev environments.
 - **Docs to update:** `README.md`, `LEARNING.md`.
 
-### Task M0.3: Architectural Blueprint Draft
+### Task M0.3: Architectural Blueprint Draft [COMPLETED]
 - **Description:** Create `docs/ARCHITECTURE.md` specifying data flow from raw input to web UI, FastAPI endpoint, preprocessing pipeline, model inference, and explainability output.
 - **Done when:** `docs/ARCHITECTURE.md` contains a clear diagram/flowchart and defines payload formats between Frontend, Backend, and ML inference components.
 - **Concepts learned:** System design for ML serving, decoupled frontend-backend architecture.

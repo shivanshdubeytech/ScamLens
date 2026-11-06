@@ -42,3 +42,24 @@ def test_gitignore_contains_critical_patterns():
     for pattern in critical_patterns:
         assert pattern in content, f"Missing critical .gitignore pattern: {pattern}"
 
+
+def test_architecture_documentation_contracts():
+    """Verify that docs/ARCHITECTURE.md exists and specifies required endpoints and schemas."""
+    project_root = Path(__file__).resolve().parent.parent
+    arch_path = project_root / "docs" / "ARCHITECTURE.md"
+
+    assert arch_path.exists(), "docs/ARCHITECTURE.md must exist"
+
+    content = arch_path.read_text(encoding="utf-8")
+
+    required_sections = [
+        "POST /api/predict",
+        "GET /api/health",
+        "suspicious_words",
+        "confidence",
+        "Zero-Persistence Policy",
+    ]
+
+    for section in required_sections:
+        assert section in content, f"Missing required specification in ARCHITECTURE.md: {section}"
+

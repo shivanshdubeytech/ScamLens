@@ -6,4 +6,7 @@
 - **Dependency Pinning:** Semantic version bounds (`numpy>=1.26.0,<3.0.0`) prevent unexpected breaking changes and serialized model deserialization failures across environments.
 - **Pytest Configuration:** Setting `pythonpath = .` in `pytest.ini` standardizes project-root relative imports without requiring `sys.path` workarounds in test files.
 - **Automated Dependency Testing:** Smoke tests that assert package availability and version strings catch missing library errors before pipeline execution begins.
+- **API-First Decoupling:** Designing clear JSON contracts between React and FastAPI isolates UI development from ML inference and prevents contract mismatch bugs.
+- **Explicit Schema Bounds:** Enforcing request limits (e.g., max 1000 characters) at the Pydantic API layer stops memory-exhaustion denial-of-service before text hits ML vectorizers.
+- **Privacy by Architecture:** Zero-persistence and sanitized server logs guarantee user privacy at the architectural layer rather than as an afterthought.
 

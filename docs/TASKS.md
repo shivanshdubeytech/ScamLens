@@ -6,7 +6,7 @@ This document breaks down the ScamLens project into manageable, focused tasks (3
 
 ## Milestone M0: Project Scaffolding, Governance & Task Planning
 
-### Task M0.1: Git Repository & Workspace Setup
+### Task M0.1: Git Repository & Workspace Setup [COMPLETED]
 - **Description:** Initialize git repository, configure `.gitignore` for Python, Node.js, virtual environments, data caches, and model artifacts, and establish base directory structures (`src/`, `data/raw/`, `data/processed/`, `notebooks/`, `tests/`, `api/`, `web/`).
 - **Done when:** `git status` runs cleanly, ignored files (e.g. `.venv/`, `node_modules/`, `*.pkl`) do not appear in untracked files, and all core directory folders exist.
 - **Concepts learned:** Git workflow best practices, Python virtual environments (`venv`/`uv`), clean project modularization.

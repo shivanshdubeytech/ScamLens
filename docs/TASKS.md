@@ -28,7 +28,7 @@ This document breaks down the ScamLens project into manageable, focused tasks (3
 
 ## Milestone M1: Data Collection, Annotation & Preprocessing
 
-### Task M1.1: Ingestion of Public UCI SMS Spam Dataset
+### Task M1.1: Ingestion of Public UCI SMS Spam Dataset [COMPLETED]
 - **Description:** Download and parse the raw UCI SMS Spam dataset into a clean pandas DataFrame, standardizing column names to `text` and `label` (`scam` / `safe`).
 - **Done when:** A script or notebook downloads and loads the UCI dataset, reports class distribution, and outputs a clean parquet/CSV file in `data/raw/` with verified row counts (~5,572 records).
 - **Concepts learned:** Data ingestion, exploratory data analysis (EDA), class imbalance analysis.

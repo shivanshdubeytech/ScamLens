@@ -9,4 +9,7 @@
 - **API-First Decoupling:** Designing clear JSON contracts between React and FastAPI isolates UI development from ML inference and prevents contract mismatch bugs.
 - **Explicit Schema Bounds:** Enforcing request limits (e.g., max 1000 characters) at the Pydantic API layer stops memory-exhaustion denial-of-service before text hits ML vectorizers.
 - **Privacy by Architecture:** Zero-persistence and sanitized server logs guarantee user privacy at the architectural layer rather than as an afterthought.
+- **Class Imbalance in Fraud Detection:** In datasets with an 86.6% safe majority, standard accuracy is misleading because a dummy model guessing "safe" every time misses 100% of scams.
+- **Data Standardization at Ingestion:** Normalizing third-party labels (`ham`/`spam` -> `safe`/`scam`) early creates a consistent schema across disparate data sources.
+- **Benchmark Limitations:** Standard public datasets (like UCI) lack modern geographic domain features (e.g., UPI, KYC, Hinglish), directly proving the need for domain-specific dataset curation.
 

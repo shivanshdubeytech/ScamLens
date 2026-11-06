@@ -12,7 +12,7 @@ This document breaks down the ScamLens project into manageable, focused tasks (3
 - **Concepts learned:** Git workflow best practices, Python virtual environments (`venv`/`uv`), clean project modularization.
 - **Docs to update:** `README.md`, `docs/DECISIONS.md`.
 
-### Task M0.2: Dependency & Tooling Specification
+### Task M0.2: Dependency & Tooling Specification [COMPLETED]
 - **Description:** Define dependency files for Python (`requirements.txt` or `pyproject.toml`) and create linting/formatting configuration (`ruff` or `flake8`/`black`, `pytest`).
 - **Done when:** `pip install -r requirements.txt` (or equivalent) installs scikit-learn, pandas, numpy, fastapi, pytest cleanly in an isolated virtual environment, and `pytest` runs without configuration errors.
 - **Concepts learned:** Python packaging, dependency pinning, reproducible dev environments.

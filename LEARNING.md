@@ -3,4 +3,7 @@
 - **Workspace Separation:** Keeping `data/raw/` read-only ensures that ground-truth data is never accidentally mutated, allowing reproducible data pipelines.
 - **Git Hygiene:** Using `.gitignore` prevents virtual environment files and heavy model binaries (`.pkl`) from permanently bloating Git history.
 - **Scaffolding Verification:** Automated tests on directory existence (`tests/test_workspace.py`) ensure environment consistency across different developer machines from day one.
+- **Dependency Pinning:** Semantic version bounds (`numpy>=1.26.0,<3.0.0`) prevent unexpected breaking changes and serialized model deserialization failures across environments.
+- **Pytest Configuration:** Setting `pythonpath = .` in `pytest.ini` standardizes project-root relative imports without requiring `sys.path` workarounds in test files.
+- **Automated Dependency Testing:** Smoke tests that assert package availability and version strings catch missing library errors before pipeline execution begins.
 

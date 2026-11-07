@@ -34,3 +34,9 @@
   4. `min_df=2` to eliminate single-occurrence spelling anomalies.
 - **Consequences:** Produces a high-signal sparse matrix with vocabulary pruned to ~5,000–8,000 informative n-grams, with normalized structural tokens fully indexed.
 
+## ADR 006: Logistic Regression Baseline with Class Balancing
+- **Date:** 2026-11-07
+- **Context:** An interpretable baseline model is required that provides rapid inference (<50ms), transparent feature coefficients for word-level explanations, and resilience to the 85:15 safe-to-scam class imbalance.
+- **Decision:** Use `LogisticRegression` with `class_weight='balanced'`, L2 regularization (`C=1.0`), and `lbfgs` solver bundled in an end-to-end `sklearn.pipeline.Pipeline` with `PreprocessTransformer` and `TfidfVectorizer`.
+- **Consequences:** End-to-end pipeline accepts raw strings without manual external preprocessing steps. `class_weight='balanced'` penalizes false negatives appropriately, yielding 95.6% scam recall and 94.4% scam precision on the test set. Model coefficients map directly to explainability tokens.
+

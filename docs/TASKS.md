@@ -62,7 +62,7 @@ This document breaks down the ScamLens project into manageable, focused tasks (3
 - **Concepts learned:** Bag-of-Words vs. TF-IDF, n-grams, sublinear term frequency, vocabulary pruning.
 - **Docs to update:** `LEARNING.md`, `docs/DECISIONS.md`.
 
-### Task M2.2: Logistic Regression Training & Pipeline Assembly
+### Task M2.2: Logistic Regression Training & Pipeline Assembly [COMPLETED]
 - **Description:** Connect preprocessing, TF-IDF vectorization, and `LogisticRegression` into a single scikit-learn `Pipeline`; train on `train.csv`.
 - **Done when:** The fitted pipeline serializes to disk (`models/baseline_pipeline.pkl`) and executes `.predict()` and `.predict_proba()` on sample inputs without errors.
 - **Concepts learned:** Scikit-learn Pipelines, linear classification, sigmoid function, log-odds, model serialization (`joblib`).

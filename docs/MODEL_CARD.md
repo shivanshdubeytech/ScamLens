@@ -1,0 +1,59 @@
+# ScamLens: Model Card
+
+Following the Model Cards for Model Reporting framework (Mitchell et al., 2019).
+
+---
+
+## 1. Model Details
+- **Model Name:** ScamLens Baseline Classifier
+- **Model Version:** v0.1.0
+- **Model Type:** Linear Binary Classifier within a scikit-learn Pipeline
+- **Pipeline Architecture:**
+  1. `preprocess`: `PreprocessTransformer` (regex token normalization for `<URL>`, `<PHONE>`, `<AMOUNT>`)
+  2. `tfidf`: `TfidfVectorizer` (word n-grams `(1, 2)`, `sublinear_tf=True`, `min_df=2`, `max_features=10000`)
+  3. `classifier`: `LogisticRegression` (`C=1.0`, `class_weight='balanced'`, `solver='lbfgs'`, `random_state=42`)
+- **Developer:** Shivansh
+- **Release Date:** November 2026
+- **License:** Open Source (MIT)
+
+---
+
+## 2. Intended Use
+- **Primary Use Case:** Real-time screening of SMS and WhatsApp messages to protect Indian users from financial fraud (fake KYC, electricity cutoff threats, UPI cashback traps, part-time job scams, and parcel delivery extortion).
+- **Supported Languages:** English and Romanized Hindi (Hinglish).
+- **Out-of-Scope Uses:**
+  - Non-text modalities (screenshots, voice calls, audio notes).
+  - Languages in native Indic scripts (Devanagari, Tamil, Bengali) in v0.1.
+  - Autonomous blocking or deletion of user communications.
+
+---
+
+## 3. Training & Validation Data
+- **Training Corpus:** `data/processed/train.csv` (4,297 samples).
+  - Safe messages: 3,659 (85.15%)
+  - Scam messages: 638 (14.85%)
+- **Data Provenance:** Stratified combination of the UCI SMS Spam benchmark dataset and curated Indian cybercrime and banking fraud samples.
+- **Preprocessing:** All messages lowercased, contractions expanded, and URLs/phone numbers/currency masked to structural tokens.
+
+---
+
+## 4. Input & Output Specification
+- **Input:** Raw text message string ($1 \le \text{length} \le 1,000$ characters).
+- **Output:**
+  - `label`: `"scam"` or `"safe"`.
+  - `confidence`: Calibrated probability float in $[0.0, 1.0]$.
+  - `feature_contributions`: Positive word/phrase weights driving the prediction.
+
+---
+
+## 5. Ethical Considerations & Privacy Guarantees
+- **Zero Data Retention (NFR2):** Neither the FastAPI backend nor the inference pipeline stores, logs, or transmits user message content.
+- **Class Balancing:** `class_weight='balanced'` ensures minority fraud patterns are not drowned out by the safe majority.
+- **Hard Negative Awareness:** Model is trained on genuine bank debit alerts and transaction OTPs to minimize disruptive False Positives.
+
+---
+
+## 6. Known Limitations
+1. **Novel Phrasing:** Completely unprecedented scam scripts using novel vocabulary may evade detection until added to the training corpus.
+2. **Spelling Noise:** Heavy typographic distortions designed to evade filters may reduce TF-IDF matching efficiency (evaluated in M3 with Sentence Transformers).
+

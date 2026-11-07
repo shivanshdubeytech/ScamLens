@@ -56,7 +56,7 @@ This document breaks down the ScamLens project into manageable, focused tasks (3
 
 ## Milestone M2: Baseline Model (TF-IDF + Logistic Regression)
 
-### Task M2.1: Feature Extraction Pipeline (TF-IDF)
+### Task M2.1: Feature Extraction Pipeline (TF-IDF) [COMPLETED]
 - **Description:** Build and fit a scikit-learn `TfidfVectorizer` (sublinear TF scaling, word n-grams `(1, 2)`, min_df thresholds) on the training corpus.
 - **Done when:** The vectorizer vocabulary is inspected, returns a sparse feature matrix of expected dimensions, and is saved as a reproducible pipeline component.
 - **Concepts learned:** Bag-of-Words vs. TF-IDF, n-grams, sublinear term frequency, vocabulary pruning.

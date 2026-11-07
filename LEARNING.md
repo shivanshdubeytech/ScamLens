@@ -21,4 +21,7 @@
 - **Semantic Token Normalization:** Collapsing infinite variations of URLs, phone numbers, and rupee amounts into unified tokens (`<URL>`, `<PHONE>`, `<AMOUNT>`) consolidates sparse features into powerful fraud predictors.
 - **Preserving Code-Mixed Lexicons:** Avoiding generic English stopword removal prevents accidentally dropping essential Hinglish urgency words (`turant`, `kat`, `karein`).
 - **Scikit-Learn Pipeline Integration:** Wrapping custom text cleaning into a `BaseEstimator` and `TransformerMixin` allows preprocessing to be serialized directly inside the trained model artifact.
+- **Inverse Document Frequency as a Fraud Filter:** High-frequency common words receive low IDF weights, while low-frequency domain threats (`kyc`, `disconnection`, `lottery`) receive heavy mathematical importance.
+- **Bigram Context Capture:** Including n-gram range `(1, 2)` enables the model to distinguish semantic phrasing like `"update kyc"` or `"power cut"` from ambiguous standalone words.
+- **Sublinear Term Frequency Scaling:** Applying $1 + \log(TF)$ scaling prevents repetitive spammers from disproportionately skewing linear weights through keyword repetition.
 

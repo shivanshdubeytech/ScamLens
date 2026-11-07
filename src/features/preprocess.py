@@ -109,3 +109,4 @@ class PreprocessTransformer(BaseEstimator, TransformerMixin):
         if isinstance(X, pd.Series):
             return X.fillna("").apply(preprocess_text).tolist()
         return [preprocess_text(item) for item in X]
+

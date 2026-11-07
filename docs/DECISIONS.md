@@ -24,3 +24,13 @@
 - **Decision:** Implement regular expression substitution that converts arbitrary links to `<URL>`, Indian phone numbers to `<PHONE>`, and currency values to `<AMOUNT>`. Wrap the logic into a stateless `PreprocessTransformer` compatible with scikit-learn's `Pipeline`.
 - **Consequences:** The vocabulary size is pruned of unique disposable URLs/numbers, dramatically boosting the statistical weight of the unified `<URL>`, `<PHONE>`, and `<AMOUNT>` tokens during TF-IDF vectorization. Hinglish tokens are preserved intact.
 
+## ADR 005: TF-IDF Feature Extraction Hyperparameter Configuration
+- **Date:** 2026-11-07
+- **Context:** Raw text must be converted into a numerical feature matrix. Default vectorizers use unigrams and standard tokenization patterns that strip punctuation brackets (`<` and `>`), which would destroy our `<url>`, `<phone>`, and `<amount>` tokens.
+- **Decision:** Configure `TfidfVectorizer` with:
+  1. `token_pattern=r"(?u)<[a-zA-Z]+>|\b\w+\b"` to keep normalized tokens intact.
+  2. `ngram_range=(1, 2)` to capture bigram context (`"update kyc"`, `"power cut"`, `"do not share"`).
+  3. `sublinear_tf=True` ($1 + \log(TF)$) to dampen keyword stuffing.
+  4. `min_df=2` to eliminate single-occurrence spelling anomalies.
+- **Consequences:** Produces a high-signal sparse matrix with vocabulary pruned to ~5,000–8,000 informative n-grams, with normalized structural tokens fully indexed.
+

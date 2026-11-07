@@ -93,3 +93,4 @@ def test_preprocess_transformer_sklearn_compatibility():
     output_series = transformer.transform(s)
     assert len(output_series) == 2
     assert isinstance(output_series, list)
+

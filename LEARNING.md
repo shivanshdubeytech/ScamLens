@@ -15,4 +15,7 @@
 - **Threat Diversity in NLP:** Fraud detection systems require representative samples across distinct fraud vectors (utility disconnection, fake KYC, cashback lures) rather than homogenous spam phrases.
 - **Code-Mixed Phrasing (Hinglish):** Explicitly annotating Romanized Hindi tokens ensures vectorizers capture regional urgency words (`turant`, `kat`, `khatre`) rather than discarding them as out-of-vocabulary noise.
 - **Counterbalancing with Hard Negatives:** Pairing high-risk scam categories with legitimate institutional alerts (e.g. real transaction OTPs alongside fake OTP traps) prevents classifiers from falsely flagging every banking alert.
+- **Data Leakage Prevention:** Deduplicating and isolating holdout test samples before executing any training split eliminates false confidence driven by simple message memorization.
+- **Stratified Partitioning:** Preserving the exact 14.8% fraud ratio across both train (4,297 rows) and test (1,075 rows) splits guarantees representative evaluation in severely imbalanced domains.
+- **Golden Holdout Discipline:** Sealing away an independent 35-message challenge set until the end provides an uncompromised audit of true out-of-distribution model capability.
 

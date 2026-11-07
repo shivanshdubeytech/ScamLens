@@ -39,3 +39,4 @@ def test_curation_function_output_matches_disk(tmp_path):
     assert temp_path.exists()
     assert len(df) >= 200
     assert (df["label"] == "scam").sum() >= 150
+

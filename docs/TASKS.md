@@ -40,7 +40,7 @@ This document breaks down the ScamLens project into manageable, focused tasks (3
 - **Concepts learned:** Data annotation guidelines, domain-specific threat patterns, handling code-mixed text (Hinglish).
 - **Docs to update:** `docs/DATASET.md`, `docs/DECISIONS.md`.
 
-### Task M1.3: Data Merging & Train/Test/Hold-Out Splitting
+### Task M1.3: Data Merging & Train/Test/Hold-Out Splitting [COMPLETED]
 - **Description:** Combine datasets, perform deduplication, and split data into Train (80%), Test (20%), and extract an independent untouched 30-message Challenge/Hold-out set (including tricky genuine bank OTPs and novel scam templates).
 - **Done when:** `data/processed/train.csv`, `test.csv`, and `holdout_challenge.csv` exist; train/test stratification preserves label balance; and no data leakage exists between splits.
 - **Concepts learned:** Stratified splitting, data leakage pitfalls, hold-out evaluation strategies.

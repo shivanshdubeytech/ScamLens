@@ -75,3 +75,23 @@ This document records the provenance, schemas, class distributions, and known bi
 2. **Hard Negatives:** Every high-risk scam category is counterbalanced with genuine institutional alerts to prevent keyword-overfitting (e.g. real OTPs alongside fake OTP traps).
 3. **Deduplication:** Text strings are strictly unique, stripped of trailing whitespaces.
 
+---
+
+## 3. Processed Splits (M1.3)
+
+All raw data from UCI and the curated Indian corpus are merged, deduplicated, and partitioned into three clean CSV files in `data/processed/`:
+
+### 3.1 Split Overview:
+| Split File | Records | Role | Safe Count (%) | Scam Count (%) |
+|------------|---------|------|----------------|----------------|
+| `data/processed/train.csv` | 4,297 | Model training & cross-validation | 3,659 (85.15%) | 638 (14.85%) |
+| `data/processed/test.csv` | 1,075 | Benchmark evaluation & threshold tuning | 916 (85.21%) | 159 (14.79%) |
+| `data/processed/holdout_challenge.csv` | 35 | Locked final evaluation (untouched during training) | 17 (48.57%) | 18 (51.43%) |
+
+### 3.2 Splitting Methodology:
+- **Challenge Set Extraction:** 35 representative high-difficulty messages (tricky Hinglish threats, realistic bank debit OTPs, out-for-delivery codes) were carved out first to eliminate any possibility of training exposure.
+- **Deduplication:** Merged corpus was deduplicated on exact text matches, reducing 5,786 combined rows down to 5,372 unique texts.
+- **Stratified Partition:** An 80/20 train/test split was executed using `sklearn.model_selection.train_test_split` with `stratify=label` and `random_state=42`.
+- **Stratification Consistency:** Train scam proportion (14.85%) and test scam proportion (14.79%) differ by less than 0.06%, preserving identical class dynamics.
+- **Zero Data Leakage:** Formally verified via automated test `tests/test_data_split.py::test_zero_data_leakage` — intersection of text sets across `train`, `test`, and `holdout_challenge` is strictly empty ($\emptyset$).
+

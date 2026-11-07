@@ -18,4 +18,7 @@
 - **Data Leakage Prevention:** Deduplicating and isolating holdout test samples before executing any training split eliminates false confidence driven by simple message memorization.
 - **Stratified Partitioning:** Preserving the exact 14.8% fraud ratio across both train (4,297 rows) and test (1,075 rows) splits guarantees representative evaluation in severely imbalanced domains.
 - **Golden Holdout Discipline:** Sealing away an independent 35-message challenge set until the end provides an uncompromised audit of true out-of-distribution model capability.
+- **Semantic Token Normalization:** Collapsing infinite variations of URLs, phone numbers, and rupee amounts into unified tokens (`<URL>`, `<PHONE>`, `<AMOUNT>`) consolidates sparse features into powerful fraud predictors.
+- **Preserving Code-Mixed Lexicons:** Avoiding generic English stopword removal prevents accidentally dropping essential Hinglish urgency words (`turant`, `kat`, `karein`).
+- **Scikit-Learn Pipeline Integration:** Wrapping custom text cleaning into a `BaseEstimator` and `TransformerMixin` allows preprocessing to be serialized directly inside the trained model artifact.
 

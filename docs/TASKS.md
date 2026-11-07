@@ -46,7 +46,7 @@ This document breaks down the ScamLens project into manageable, focused tasks (3
 - **Concepts learned:** Stratified splitting, data leakage pitfalls, hold-out evaluation strategies.
 - **Docs to update:** `docs/DATASET.md`, `LEARNING.md`.
 
-### Task M1.4: Text Preprocessing Pipeline
+### Task M1.4: Text Preprocessing Pipeline [COMPLETED]
 - **Description:** Implement cleaning functions: lowercasing, URL tokenization (replacing raw links with `<URL>`), phone number masking (`<PHONE>`), currency/amount masking (`<AMOUNT>`), and handling whitespace without stripping Hinglish keywords.
 - **Done when:** Unit tests for `preprocess_text()` pass across sample cases (e.g. converting "Pay Rs 500 at http://bit.ly/xyz" to standard tokens) and edge cases (empty strings, emojis, special characters).
 - **Concepts learned:** Text normalisation, regex token replacement, preserving semantic signals in spam detection.

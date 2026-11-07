@@ -18,3 +18,9 @@
 - **Decision:** Manually curate 215 Indian messages (155 scams, 60 safe) spanning 6 fraud categories and 5 legitimate transactional categories in both English and Hinglish. Crucially include "hard negatives" (real bank OTPs, real delivery tracking, real utility receipts).
 - **Consequences:** Provides essential lexical coverage for Hinglish tokens (`bijli`, `turant`, `khatre`, `khata`) while preventing the model from falsely associating common financial tokens (`OTP`, `Rs`, `debit`) exclusively with scams.
 
+## ADR 004: Semantic Token Normalization over Naive Character Deletion
+- **Date:** 2026-11-07
+- **Context:** Standard NLP text preprocessing removes numbers, punctuation, and links. In scam detection, specific links and phone numbers vary endlessly, but the structural presence of a URL, phone number, or rupee amount is a primary indicator of fraud.
+- **Decision:** Implement regular expression substitution that converts arbitrary links to `<URL>`, Indian phone numbers to `<PHONE>`, and currency values to `<AMOUNT>`. Wrap the logic into a stateless `PreprocessTransformer` compatible with scikit-learn's `Pipeline`.
+- **Consequences:** The vocabulary size is pruned of unique disposable URLs/numbers, dramatically boosting the statistical weight of the unified `<URL>`, `<PHONE>`, and `<AMOUNT>` tokens during TF-IDF vectorization. Hinglish tokens are preserved intact.
+

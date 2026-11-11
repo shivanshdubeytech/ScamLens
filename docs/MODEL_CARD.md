@@ -46,7 +46,30 @@ Following the Model Cards for Model Reporting framework (Mitchell et al., 2019).
 
 ---
 
-## 5. Ethical Considerations & Privacy Guarantees
+## 5. Decision Threshold Calibration & Operating Points (M2.3)
+Default scikit-learn models evaluate probability using a naive 0.50 cutoff. In financial fraud and cyber extortion, missing a scam (False Negative) has devastating consequences compared to investigating a legitimate alert (False Positive).
+
+We conducted a 5-fold stratified cross-validation search across thresholds $\tau \in [0.20, 0.80]$ on `data/processed/train.csv`:
+
+| Threshold ($\tau$) | CV Precision | CV Recall | CV F1-Score | Notes / Operating Regime |
+|--------------------|--------------|-----------|-------------|--------------------------|
+| `0.20` | 53.03% | **98.75%** | 0.6900 | High false positive rate (over-flagging) |
+| `0.30` | 76.48% | 97.34% | 0.8566 | Strong recall, moderate false alarm rate |
+| `0.40` | 85.96% | 95.92% | 0.9067 | High-security profile (maximizes fraud capture) |
+| `0.45` | 89.69% | 95.45% | 0.9248 | Near-balanced threshold boundary |
+| **`0.50` (Selected)** | **92.60%** | **94.20%** | **0.9340** | **Satisfies target: Recall $\ge 90\%$ & Precision $\ge 90\%$** |
+| `0.55` | 93.71% | 93.42% | 0.9356 | Peak F1 operating point |
+| `0.70` | 97.35% | 86.21% | 0.9144 | Fails $\ge 90\%$ recall constraint |
+
+### Selected Default Threshold: $\tau^* = 0.50$
+- **On Independent Test Set (`test.csv`):**
+  - **Scam Recall:** **95.60%** (152 / 159 scams captured)
+  - **Scam Precision:** **94.41%** (152 / 161 flagged messages were true scams)
+  - **Test Accuracy:** **98.51%** (1,059 / 1,075 correct)
+
+---
+
+## 6. Ethical Considerations & Privacy Guarantees
 - **Zero Data Retention (NFR2):** Neither the FastAPI backend nor the inference pipeline stores, logs, or transmits user message content.
 - **Class Balancing:** `class_weight='balanced'` ensures minority fraud patterns are not drowned out by the safe majority.
 - **Hard Negative Awareness:** Model is trained on genuine bank debit alerts and transaction OTPs to minimize disruptive False Positives.

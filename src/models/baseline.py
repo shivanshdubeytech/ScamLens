@@ -1,8 +1,9 @@
 """Baseline text classification model using Preprocessing + TF-IDF + Logistic Regression."""
 
 from pathlib import Path
-from typing import Optional
+from typing import Iterable, List, Optional, Tuple
 import joblib
+import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
@@ -12,6 +13,7 @@ from src.features.vectorizer import build_tfidf_vectorizer
 
 DEFAULT_MODEL_PATH = Path(__file__).resolve().parent.parent.parent / "models" / "baseline_pipeline.pkl"
 DEFAULT_TRAIN_PATH = Path(__file__).resolve().parent.parent.parent / "data" / "processed" / "train.csv"
+DEFAULT_SCAM_THRESHOLD = 0.50
 
 
 def build_baseline_pipeline(
@@ -107,6 +109,31 @@ def load_baseline_model(model_path: Path = DEFAULT_MODEL_PATH) -> Pipeline:
     if not model_path.exists():
         raise FileNotFoundError(f"Model file not found at {model_path}. Run training first.")
     return joblib.load(model_path)
+
+
+def predict_with_threshold(
+    pipeline: Pipeline,
+    texts: Iterable[str],
+    threshold: float = DEFAULT_SCAM_THRESHOLD,
+) -> Tuple[List[str], np.ndarray]:
+    """Predict binary labels based on a custom scam probability decision threshold.
+
+    Args:
+        pipeline: Fitted scikit-learn Pipeline.
+        texts: Iterable of raw message strings.
+        threshold: Decision cutoff for 'scam' classification in [0.0, 1.0].
+
+    Returns:
+        Tuple of (predicted_labels, scam_probabilities).
+    """
+    probs = pipeline.predict_proba(texts)
+
+    # Identify column index corresponding to 'scam'
+    scam_idx = list(pipeline.classes_).index("scam")
+    scam_probs = probs[:, scam_idx]
+
+    labels = ["scam" if p >= threshold else "safe" for p in scam_probs]
+    return labels, scam_probs
 
 
 if __name__ == "__main__":

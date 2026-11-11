@@ -27,4 +27,7 @@
 - **Class-Weighted Linear Loss:** Setting `class_weight='balanced'` penalizes fraud classification errors inversely proportional to class frequencies, lifting scam recall to 95.6% without custom loss functions.
 - **End-to-End Pipeline Packaging:** Bundling preprocessing, vectorization, and logistic regression inside an `sklearn.pipeline.Pipeline` guarantees that raw inference inputs receive identical transformations as training samples.
 - **Interpretable Linear Coefficients:** Positive coefficients directly correlate with fraud indicators (`<url>`, `blocked`, `immediately`), providing native explainability without requiring opaque black-box surrogates.
+- **Asymmetric Cost of Classification Errors:** In fraud detection, a false negative (missed scam) results in financial theft, while a false positive (false alarm) causes minor annoyance, prioritizing recall over raw accuracy.
+- **Cross-Validation Threshold Sweeping:** Evaluating out-of-fold probability distributions across a grid ($\tau \in [0.20, 0.80]$) reveals the exact trade-off curve between precision decay and recall gains.
+- **Decoupled Classification Thresholds:** Separating probability computation (`predict_proba`) from label assignment (`predict_with_threshold`) enables flexible risk profiles (e.g. paranoid mode vs lenient mode) without model retraining.
 

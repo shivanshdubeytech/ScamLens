@@ -68,7 +68,7 @@ This document breaks down the ScamLens project into manageable, focused tasks (3
 - **Concepts learned:** Scikit-learn Pipelines, linear classification, sigmoid function, log-odds, model serialization (`joblib`).
 - **Docs to update:** `docs/DECISIONS.md`, `docs/MODEL_CARD.md`.
 
-### Task M2.3: Baseline Threshold Tuning for High Recall
+### Task M2.3: Baseline Threshold Tuning for High Recall [COMPLETED]
 - **Description:** Evaluate model probability distributions and determine the classification decision threshold that maximizes recall ($\ge 90\%$) while keeping false positives reasonable.
 - **Done when:** A threshold plot is generated; chosen threshold $\tau$ is documented with resulting precision/recall trade-off on validation folds.
 - **Concepts learned:** Decision thresholds, Precision-Recall curve, trade-offs between false negatives and false positives.

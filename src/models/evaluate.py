@@ -111,3 +111,4 @@ def format_evaluation_report(metrics: Dict[str, Any]) -> str:
 if __name__ == "__main__":
     results = evaluate_model()
     print(format_evaluation_report(results))
+

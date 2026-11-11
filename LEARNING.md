@@ -33,4 +33,7 @@
 - **Dissecting Confusion Matrices:** Breaking down test predictions into TP (152), FP (9), TN (907), and FN (7) exposes the real-world operational cost far better than single-number accuracy.
 - **ROC-AUC as Threshold-Agnostic Separability:** Achieving an AUC of 0.9943 confirms that the model reliably assigns higher risk scores to scams than safe messages regardless of where the decision cutoff is placed.
 - **Independent Test Verification:** Testing on 1,075 untouched samples confirms generalization beyond training folds without performance degradation.
+- **The Limits of Sparse Lexical Features:** Linear models on TF-IDF struggle when legitimate transactional notifications borrow vocabulary from cybercrime (e.g. tax refunds, salary deposits, delivery OTPs).
+- **Conversational Decoy Scams:** Attacks lacking high-urgency keywords (`"Sorry I missed your call"`) require sentence-level semantic understanding rather than keyword counting.
+- **Holdout Validation as Reality Check:** Evaluating on 35 locked challenge messages proved 100% scam interception while pinpointing financial alert over-sensitivity as the exact target for model iteration.
 

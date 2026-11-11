@@ -56,3 +56,4 @@ def test_format_evaluation_report_content():
     assert "SCAMLENS MODEL EVALUATION REPORT" in report
     assert "CONFUSION MATRIX" in report
     assert "True Positives" in report
+

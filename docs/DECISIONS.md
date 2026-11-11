@@ -40,3 +40,12 @@
 - **Decision:** Use `LogisticRegression` with `class_weight='balanced'`, L2 regularization (`C=1.0`), and `lbfgs` solver bundled in an end-to-end `sklearn.pipeline.Pipeline` with `PreprocessTransformer` and `TfidfVectorizer`.
 - **Consequences:** End-to-end pipeline accepts raw strings without manual external preprocessing steps. `class_weight='balanced'` penalizes false negatives appropriately, yielding 95.6% scam recall and 94.4% scam precision on the test set. Model coefficients map directly to explainability tokens.
 
+## ADR 007: Qualitative Error Taxonomy & False Alarm Mitigation
+- **Date:** 2026-11-11
+- **Context:** Test set evaluation yielded 9 False Positives (0.98% of safe traffic) and 7 False Negatives (4.40% miss rate). Understanding error drivers is critical to prevent product erosion from false alarms.
+- **Decision:** Categorize failures into three distinct operational buckets:
+  1. *Institutional Marketing & Financial Alert Overlap:* Legitimate tax refund, salary credit, and courier delivery alerts trigger false positives because they share currency tokens (`<amount>`), OTP mentions, and account keywords with scams.
+  2. *Conversational Social Engineering Scams:* Low-urgency messages with conversational hooks ("Sorry I missed your call") evade linear keyword detection.
+  3. *Borderline Brand Impersonation:* Real courier brands ("Delhivery") without aggressive threat words score near the 0.48–0.50 threshold.
+- **Consequences:** Directs the evaluation of deep semantic representations (Sentence Transformers in M3.3) to test whether semantic sentence embeddings resolve lexical collisions between genuine receipts and extortion scripts.
+

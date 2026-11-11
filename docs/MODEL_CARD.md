@@ -95,7 +95,28 @@ Actual Scam:              7 (FN)               152 (TP)
 
 ---
 
-## 7. Ethical Considerations & Privacy Guarantees
+## 7. Qualitative Error Analysis & Failure Taxonomy (M3.2)
+
+To understand model blind spots beyond raw percentages, all 16 test set misclassifications and the independent 35-message Holdout Challenge Set were analyzed qualitatively:
+
+### 7.1 Representative Misclassified Messages & Root Causes:
+| ID | True Label | Pred (Prob) | Message Text | Root Cause / Postmortem |
+|----|------------|-------------|--------------|-------------------------|
+| **FP-1** | `safe` | `scam` (0.73) | *"Income Tax Dept: Your ITR-1 for AY 2026-27 has been processed successfully. Refund of Rs 2,400 determined. - CPC Bengaluru"* | Heavy weight on `<amount>`, `refund`, and `income tax`. In the training corpus, fake income tax refund scams heavily outnumber genuine CBDT intimations. |
+| **FP-2** | `safe` | `scam` (0.62) | *"Amazon: Aapka parcel aaj deliver hone ke liye nikal chuka hai. Delivery boy aane par OTP batayein."* | Legitimate delivery instruction uses `"delivery boy"` and `"OTP batayein"`, colliding directly with courier parcel extortion templates that demand OTPs. |
+| **FP-3** | `safe` | `scam` (0.79) | *"HDFC Bank: Aapke account me Rs 25,000 salary jama ho gayi hai. Balance check karne ke liye mobile app kholein."* | High positive linear coefficients for `account`, `bank`, and `<amount>` overpower neutral tokens in the absence of explicit institutional sender IDs. |
+| **FN-1** | `scam` | `safe` (0.48) | *"Delhivery Alert: Delivery boy attempted delivery but phone was switched off. Reschedule delivery by clicking http://delhivery-reschedule.link"* | Borderline probability (0.48 vs 0.50 threshold). Uses authentic brand name `"Delhivery"` and mundane operational phrasing, barely evading the cutoff. |
+| **FN-2** | `scam` | `safe` (0.46) | *"Sorry I missed your call let's talk when you have the time. I'm on 07090201529"* | Conversational decoy scam from UCI. Lacks overt urgency keywords (`urgent`, `prize`, `blocked`), relying entirely on social engineering callback hooks. |
+| **FN-3** | `scam` | `safe` (0.08) | *"Do you ever notice that when you're driving, anyone going slower than you is an idiot and everyone driving faster than you is a maniac?"* | Broadcast joke labeled spam in legacy UCI due to carrier broadcasting, but devoid of fraudulent or extortion intent. |
+
+### 7.2 Holdout Challenge Evaluation (35 Untouched Messages):
+- **Scam Detection Recall:** **100.0%** (18 of 18 novel Indian scams successfully intercepted, including tricky cyber police summons, electricity cutoff scripts, and fake part-time job lures).
+- **False Alarms:** 4 of 17 genuine messages flagged as scam (primarily structured bank debit alerts with account numbers and rupee sums).
+- **Key Insight:** The linear TF-IDF model has exceptional scam capture capability, but tends to over-index on financial amount indicators (`<amount>`, `Rs`, `debited`) when evaluating genuine banking receipts.
+
+---
+
+## 8. Ethical Considerations & Privacy Guarantees
 - **Zero Data Retention (NFR2):** Neither the FastAPI backend nor the inference pipeline stores, logs, or transmits user message content.
 - **Class Balancing:** `class_weight='balanced'` ensures minority fraud patterns are not drowned out by the safe majority.
 - **Hard Negative Awareness:** Model is trained on genuine bank debit alerts and transaction OTPs to minimize disruptive False Positives.

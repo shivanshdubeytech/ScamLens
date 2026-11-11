@@ -84,7 +84,7 @@ This document breaks down the ScamLens project into manageable, focused tasks (3
 - **Concepts learned:** Confusion matrix (TP, FP, TN, FN), F1-score, Type I vs Type II errors in fraud detection.
 - **Docs to update:** `docs/MODEL_CARD.md`, `README.md`.
 
-### Task M3.2: Error Analysis & Failure Case Inspection
+### Task M3.2: Error Analysis & Failure Case Inspection [COMPLETED]
 - **Description:** Inspect all False Positives (genuine alerts flagged as scam) and False Negatives (missed scams) on both test and challenge hold-out sets.
 - **Done when:** An error analysis table is created documenting at least 5 misclassified messages with root-cause explanations (e.g. rare Hinglish slang, ambiguous urgency words).
 - **Concepts learned:** Qualitative error analysis, model blindspots, distribution shift.

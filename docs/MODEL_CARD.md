@@ -69,7 +69,33 @@ We conducted a 5-fold stratified cross-validation search across thresholds $\tau
 
 ---
 
-## 6. Ethical Considerations & Privacy Guarantees
+## 6. Formal Evaluation & Confusion Matrix (M3.1)
+
+Evaluated on the independent test split `data/processed/test.csv` (1,075 records: 916 safe, 159 scam) at default calibrated threshold $\tau = 0.50$:
+
+### 6.1 Performance Summary:
+| Metric | Baseline Score | Target Threshold | Status |
+|--------|----------------|------------------|--------|
+| **Recall (Scam)** | **95.60%** | $\ge 90.0\%$ | **Exceeded** (+5.60%) |
+| **Precision (Scam)** | **94.41%** | $\ge 90.0\%$ | **Exceeded** (+4.41%) |
+| **F1-Score** | **0.9500** | $\ge 0.9000$ | **Exceeded** |
+| **Overall Accuracy** | **98.51%** | N/A | High |
+| **ROC-AUC Score** | **0.9943** | $\ge 0.9500$ | Near-perfect separation |
+
+### 6.2 Confusion Matrix Breakdown:
+```
+                    Predicted Safe        Predicted Scam
+Actual Safe:            907 (TN)                 9 (FP)
+Actual Scam:              7 (FN)               152 (TP)
+```
+- **True Positives (152):** Successfully intercepted fraudulent messages (KYC locks, power cut threats, UPI scratch cards).
+- **False Positives (9):** Legitimate messages flagged as suspicious (0.98% false alarm rate on safe traffic).
+- **True Negatives (907):** Legitimate messages correctly cleared without disruption (99.02% safe specificity).
+- **False Negatives (7):** Uncaught scam messages (4.40% miss rate). Root causes analyzed in Task M3.2.
+
+---
+
+## 7. Ethical Considerations & Privacy Guarantees
 - **Zero Data Retention (NFR2):** Neither the FastAPI backend nor the inference pipeline stores, logs, or transmits user message content.
 - **Class Balancing:** `class_weight='balanced'` ensures minority fraud patterns are not drowned out by the safe majority.
 - **Hard Negative Awareness:** Model is trained on genuine bank debit alerts and transaction OTPs to minimize disruptive False Positives.

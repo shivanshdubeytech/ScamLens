@@ -74,3 +74,4 @@ def test_threshold_meets_metrics_on_test_set():
 
     assert recall >= 0.90, f"Scam recall fell below target (>=90%): {recall:.2%}"
     assert precision >= 0.90, f"Scam precision fell below target (>=90%): {precision:.2%}"
+

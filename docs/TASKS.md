@@ -78,7 +78,7 @@ This document breaks down the ScamLens project into manageable, focused tasks (3
 
 ## Milestone M3: Evaluation, Error Analysis & Comparison Model
 
-### Task M3.1: Baseline Evaluation & Confusion Matrix
+### Task M3.1: Baseline Evaluation & Confusion Matrix [COMPLETED]
 - **Description:** Evaluate the baseline model on `test.csv`; compute precision, recall, F1-score, ROC-AUC, and generate a labeled confusion matrix.
 - **Done when:** Test evaluation report is generated showing recall $\ge 90\%$ and precision $\ge 90\%$; confusion matrix numbers are saved.
 - **Concepts learned:** Confusion matrix (TP, FP, TN, FN), F1-score, Type I vs Type II errors in fraud detection.

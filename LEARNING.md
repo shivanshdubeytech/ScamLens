@@ -30,4 +30,7 @@
 - **Asymmetric Cost of Classification Errors:** In fraud detection, a false negative (missed scam) results in financial theft, while a false positive (false alarm) causes minor annoyance, prioritizing recall over raw accuracy.
 - **Cross-Validation Threshold Sweeping:** Evaluating out-of-fold probability distributions across a grid ($\tau \in [0.20, 0.80]$) reveals the exact trade-off curve between precision decay and recall gains.
 - **Decoupled Classification Thresholds:** Separating probability computation (`predict_proba`) from label assignment (`predict_with_threshold`) enables flexible risk profiles (e.g. paranoid mode vs lenient mode) without model retraining.
+- **Dissecting Confusion Matrices:** Breaking down test predictions into TP (152), FP (9), TN (907), and FN (7) exposes the real-world operational cost far better than single-number accuracy.
+- **ROC-AUC as Threshold-Agnostic Separability:** Achieving an AUC of 0.9943 confirms that the model reliably assigns higher risk scores to scams than safe messages regardless of where the decision cutoff is placed.
+- **Independent Test Verification:** Testing on 1,075 untouched samples confirms generalization beyond training folds without performance degradation.
 

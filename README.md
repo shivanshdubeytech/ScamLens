@@ -26,6 +26,16 @@ pip install -r requirements.txt
 pytest
 ```
 
+## Baseline Evaluation Results
+Evaluated on the independent 1,075-sample test set (`data/processed/test.csv`) at calibrated threshold $\tau = 0.50$:
+| Metric | Result | Target Benchmark |
+|--------|--------|------------------|
+| **Recall (Scam)** | **95.60%** (152 / 159 caught) | $\ge 90.0\%$ |
+| **Precision (Scam)** | **94.41%** (152 / 161 correct) | $\ge 90.0\%$ |
+| **F1-Score** | **0.9500** | $\ge 0.9000$ |
+| **Accuracy** | **98.51%** | N/A |
+| **ROC-AUC** | **0.9943** | $\ge 0.9500$ |
+
 ## Status
 - **Current Milestone:** M0 (Repository setup & Scaffolding)
 

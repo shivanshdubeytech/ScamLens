@@ -71,6 +71,12 @@ curl -X POST https://<your-backend-host>/api/predict \
 ```
 - **Hugging Face Spaces (Docker SDK):** Create a Docker Space, push the repository, and set `CORS_ORIGINS` to your deployed frontend URL (port `7860` is exposed by default).
 
+## Deployment (Frontend on Vercel)
+The React frontend includes [`web/vercel.json`](web/vercel.json) with Vite build settings, SPA rewrite, and `Referrer-Policy: no-referrer`:
+1. Import this repository in Vercel and set **Root Directory** to `web`.
+2. Add environment variable `VITE_API_URL=https://<your-backend-host>` (e.g., your Hugging Face Space URL).
+3. Deploy, then add your live Vercel `https://<your-app>.vercel.app` origin to the backend `CORS_ORIGINS` environment variable.
+
 ## Status
 - **Current Milestone:** M6 Completed (React + Vite + Tailwind Frontend Connected to FastAPI)
 

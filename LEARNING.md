@@ -75,4 +75,7 @@
 - **Slim Container Requirements:** Splitting `requirements-api.txt` from research dependencies avoids bundling ~1.5 GB of unused PyTorch weights when serving a 0.43 MB scikit-learn pipeline.
 - **Build-Time Model Serialization:** Running `python -m src.models.baseline` inside `Dockerfile` guarantees containerized environments match exact library versions without committing `.pkl` binaries to Git.
 - **Container Hardening & Privacy:** Running under non-root UID `1000` (`USER user`) and `--no-access-log` satisfies cloud PaaS security policies while keeping user SMS inputs out of stdout logs.
+- **Build-Time Frontend Env Injection:** Vite bakes `VITE_API_URL` directly into static JS bundles during `npm run build`, so production API URLs must be configured before building on Vercel.
+- **Cross-Origin Preflight (`CORS`):** Hosting UI and API on separate HTTPS domains triggers browser `OPTIONS` preflights requiring exact origin matching in backend `CORS_ORIGINS`.
+- **CDN Security & Privacy Headers:** Configuring `Referrer-Policy: no-referrer` and `X-Content-Type-Options: nosniff` in `web/vercel.json` hardens static delivery on Vercel.
 

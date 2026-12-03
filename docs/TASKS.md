@@ -184,7 +184,7 @@ This document breaks down the ScamLens project into manageable, focused tasks (3
 - **Concepts learned:** Containerization with Docker, cloud deployment of Python ML services.
 - **Docs to update:** `README.md`, `docs/DECISIONS.md`.
 
-### Task M7.2: Frontend Deployment
+### Task M7.2: Frontend Deployment [COMPLETED]
 - **Description:** Configure production environment variables (`VITE_API_URL`) and deploy the React frontend to Vercel.
 - **Done when:** The live Vercel URL loads the web interface and successfully communicates with the live backend over HTTPS.
 - **Concepts learned:** Frontend CDN deployment, CORS configuration, environment variables.

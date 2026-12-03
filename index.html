@@ -1,0 +1,983 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ScamLens — Indian SMS &amp; WhatsApp Scam Detector</title>
+<meta name="description" content="Check a suspicious English or Hinglish SMS / WhatsApp message. ScamLens returns a risk score and highlights the exact words that triggered it." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ---------- tokens ---------- */
+  :root{
+    --bg:#f7f8fc;
+    --surface:#ffffff;
+    --text:#0f172a;
+    --text-2:#334155;
+    --muted:#64748b;
+    --faint:#94a3b8;
+    --line:#e6e9f2;
+    --line-2:#eef1f7;
+
+    --accent:#4f46e5;
+    --accent-600:#4338ca;
+    --accent-soft:#eef2ff;
+
+    --danger:#e11d48;
+    --danger-soft:#fff1f4;
+    --danger-line:#fecdd3;
+
+    --ok:#047857;
+    --ok-soft:#ecfdf5;
+    --ok-line:#a7f3d0;
+
+    --radius-lg:18px;
+    --radius:14px;
+    --radius-sm:10px;
+
+    --shadow-sm:0 1px 2px rgba(15,23,42,.05);
+    --shadow:0 1px 2px rgba(15,23,42,.04), 0 14px 30px -18px rgba(15,23,42,.25);
+    --ring:0 0 0 4px rgba(79,70,229,.14);
+  }
+
+  /* ---------- base ---------- */
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+    font-size:16px;
+    line-height:1.5;
+    color:var(--text);
+    background:
+      radial-gradient(900px 420px at 50% -260px, #e7e9fd 0%, rgba(231,233,253,0) 72%),
+      var(--bg);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+  h1,h2,h3,p{margin:0}
+  button{font:inherit;color:inherit;cursor:pointer}
+  a{color:inherit;text-decoration:none}
+  svg{display:block}
+  .icon{width:18px;height:18px;flex:0 0 auto}
+  .wrap{width:100%;max-width:820px;margin:0 auto;padding:0 20px}
+  :focus-visible{outline:none}
+
+  /* ---------- header ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:30;
+    background:rgba(255,255,255,.82);
+    backdrop-filter:saturate(180%) blur(14px);
+    -webkit-backdrop-filter:saturate(180%) blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:16px;flex-wrap:wrap;padding-block:12px;
+  }
+  .brand{display:flex;align-items:center;gap:11px;min-width:0}
+  .brand-mark{
+    width:38px;height:38px;border-radius:11px;flex:0 0 auto;
+    display:grid;place-items:center;color:#fff;
+    background:linear-gradient(150deg,#6366f1,#4338ca);
+    box-shadow:0 4px 12px -3px rgba(79,70,229,.55);
+  }
+  .brand-mark svg{width:21px;height:21px}
+  .brand-name{display:block;font-size:16px;font-weight:750;letter-spacing:-.02em;line-height:1.2}
+  .brand-sub{display:block;font-size:11.5px;color:var(--muted);letter-spacing:.005em;line-height:1.35}
+
+  .header-nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .nav-link{font-size:13px;font-weight:550;color:var(--muted);transition:color .18s ease}
+  .nav-link:hover{color:var(--accent)}
+
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:11.5px;font-weight:600;letter-spacing:.005em;
+    padding:5px 11px;border-radius:999px;border:1px solid transparent;white-space:nowrap;
+  }
+  .pill svg{width:13px;height:13px}
+  .pill-ok{background:var(--ok-soft);color:var(--ok);border-color:var(--ok-line)}
+
+  /* ---------- layout ---------- */
+  main{flex:1;padding-block:36px 56px;display:flex;flex-direction:column;gap:20px}
+
+  /* ---------- hero ---------- */
+  .hero{text-align:center;padding:4px 0 8px}
+  .hero h1{
+    font-size:clamp(25px,4.4vw,34px);
+    line-height:1.15;
+    font-weight:780;
+    letter-spacing:-.035em;
+    background:linear-gradient(180deg,#101828 0%,#3b3f57 100%);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+    margin:0 0 10px;
+  }
+  .hero p{
+    max-width:540px;margin:0 auto;
+    font-size:14.5px;line-height:1.6;color:var(--muted);
+  }
+
+  /* ---------- card ---------- */
+  .card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius-lg);
+    box-shadow:var(--shadow);
+    padding:22px;
+  }
+
+  /* ---------- input ---------- */
+  .row-between{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .label{font-size:13px;font-weight:650;letter-spacing:.005em;color:var(--text)}
+  .counter{
+    font-size:12px;font-weight:550;color:var(--faint);
+    font-variant-numeric:tabular-nums;transition:color .18s ease;
+  }
+  .counter.is-over{color:var(--danger);font-weight:650}
+
+  .textarea{
+    display:block;width:100%;margin-top:10px;
+    padding:14px 16px;
+    font:inherit;font-size:14.5px;line-height:1.65;
+    color:var(--text);
+    background:#f9fafc;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    resize:vertical;min-height:132px;
+    transition:border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+  }
+  .textarea::placeholder{color:#a3adc0}
+  .textarea:hover{border-color:#d6dbe8}
+  .textarea:focus{
+    outline:none;background:#fff;border-color:var(--accent);
+    box-shadow:var(--ring);
+  }
+  .textarea.is-over{border-color:var(--danger);background:var(--danger-soft)}
+  .textarea.is-over:focus{box-shadow:0 0 0 4px rgba(225,29,72,.13)}
+
+  .hint{
+    margin-top:8px;font-size:12.5px;font-weight:500;color:var(--danger);
+  }
+
+  .actions{margin-top:16px;flex-wrap:wrap;gap:12px}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:10px 18px;border-radius:var(--radius-sm);
+    font-size:13.5px;font-weight:600;letter-spacing:.005em;
+    border:1px solid transparent;
+    transition:background-color .18s ease, border-color .18s ease,
+               box-shadow .18s ease, transform .12s ease, opacity .18s ease;
+  }
+  .btn:active:not(:disabled){transform:translateY(1px)}
+  .btn:disabled{cursor:not-allowed;opacity:.42}
+  .btn .icon{width:16px;height:16px}
+
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--text-2)}
+  .btn-ghost:hover:not(:disabled){background:#f7f8fc;border-color:#d6dbe8}
+
+  .btn-primary{
+    background:linear-gradient(180deg,#5b52f0,#4338ca);
+    color:#fff;
+    box-shadow:0 1px 2px rgba(67,56,202,.35), 0 8px 18px -10px rgba(67,56,202,.7);
+  }
+  .btn-primary:hover:not(:disabled){background:linear-gradient(180deg,#5148e8,#3b32b8)}
+  .btn-primary:focus-visible{box-shadow:0 0 0 4px rgba(79,70,229,.25), 0 8px 18px -10px rgba(67,56,202,.7)}
+
+  .spinner{
+    display:none;width:15px;height:15px;border-radius:50%;
+    border:2px solid rgba(255,255,255,.35);border-top-color:#fff;
+    animation:spin .62s linear infinite;
+  }
+  .btn.is-loading .spinner{display:block}
+  .btn.is-loading .btn-icon{display:none}
+
+  /* ---------- alert ---------- */
+  .alert{
+    display:flex;align-items:flex-start;gap:11px;
+    padding:13px 15px;
+    background:var(--danger-soft);
+    border:1px solid var(--danger-line);
+    border-radius:var(--radius);
+    color:#9f1239;font-size:13.5px;line-height:1.55;
+    animation:rise .28s ease both;
+  }
+  .alert > .icon{margin-top:1px;color:var(--danger)}
+  .alert p{flex:1;min-width:0}
+  .alert-close{
+    flex:0 0 auto;display:grid;place-items:center;
+    width:24px;height:24px;border:0;border-radius:7px;
+    background:transparent;color:#be123c;
+    transition:background-color .16s ease;
+  }
+  .alert-close:hover{background:rgba(225,29,72,.1)}
+  .alert-close svg{width:15px;height:15px}
+
+  /* ---------- skeleton ---------- */
+  .skeleton .sk{background:linear-gradient(90deg,#eef1f7 25%,#f6f8fc 37%,#eef1f7 63%);background-size:400% 100%;animation:shimmer 1.4s ease infinite;border-radius:8px}
+  .sk-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .sk-badge{width:150px;height:26px;border-radius:999px}
+  .sk-score{width:64px;height:34px}
+  .sk-bar{height:8px;margin-top:20px;border-radius:999px}
+  .sk-block{height:92px;margin-top:20px;border-radius:var(--radius)}
+
+  /* ---------- result ---------- */
+  .result{animation:rise .4s cubic-bezier(.22,1,.36,1) both}
+  .result--scam{border-color:var(--danger-line)}
+  .result--safe{border-color:var(--ok-line)}
+
+  .verdict{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
+  .verdict-icon{
+    flex:0 0 auto;width:44px;height:44px;border-radius:13px;
+    display:grid;place-items:center;
+  }
+  .verdict-icon svg{width:23px;height:23px}
+  .result--scam .verdict-icon{background:var(--danger-soft);color:var(--danger)}
+  .result--safe .verdict-icon{background:var(--ok-soft);color:var(--ok)}
+
+  .verdict-body{flex:1 1 240px;min-width:0}
+  .verdict-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .badge{
+    font-size:12.5px;font-weight:700;letter-spacing:.01em;
+    padding:4px 12px;border-radius:999px;color:#fff;
+  }
+  .result--scam .badge{background:var(--danger)}
+  .result--safe .badge{background:#059669}
+  .verdict-note{font-size:13.5px;font-weight:550;color:var(--text-2)}
+  .verdict-sub{margin-top:7px;font-size:13px;line-height:1.6;color:var(--muted)}
+
+  .score{flex:0 0 auto;margin-left:auto;text-align:right}
+  .score-num{
+    display:block;font-size:31px;font-weight:780;letter-spacing:-.035em;
+    line-height:1.05;font-variant-numeric:tabular-nums;
+  }
+  .score-num span{font-size:16px;font-weight:600;margin-left:1px;opacity:.7}
+  .result--scam .score-num{color:var(--danger)}
+  .result--safe .score-num{color:var(--ok)}
+  .score-label{
+    display:block;margin-top:3px;font-size:10.5px;font-weight:650;
+    letter-spacing:.07em;text-transform:uppercase;color:var(--faint);
+  }
+
+  .meter{height:8px;margin-top:20px;border-radius:999px;background:var(--line-2);overflow:hidden}
+  .meter-fill{height:100%;border-radius:999px;transition:width .7s cubic-bezier(.22,1,.36,1)}
+  .result--scam .meter-fill{background:linear-gradient(90deg,#fb7185,#e11d48)}
+  .result--safe .meter-fill{background:linear-gradient(90deg,#34d399,#059669)}
+
+  .block{margin-top:22px}
+  .block-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:9px;flex-wrap:wrap}
+  .block-title{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .block-hint{font-size:11.5px;color:#a3adc0}
+
+  .message-view{
+    padding:14px 16px;
+    background:#f9fafc;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    font-size:14px;line-height:1.75;color:#1e293b;
+    white-space:pre-wrap;overflow-wrap:break-word;
+  }
+  mark{
+    padding:2px 3px;border-radius:5px;font-weight:600;
+    background:transparent;cursor:help;
+  }
+  .result--scam mark{background:#ffe1e7;color:#9f1239;box-shadow:inset 0 -2px 0 #fb7185}
+  .result--safe mark{background:#fef3c7;color:#78350f;box-shadow:inset 0 -2px 0 #fbbf24}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:5px 11px;border-radius:999px;
+    font-size:12px;font-weight:550;border:1px solid;
+  }
+  .result--scam .chip{background:var(--danger-soft);border-color:var(--danger-line);color:#9f1239}
+  .result--safe .chip{background:#fffbeb;border-color:#fde68a;color:#92400e}
+  .chip-w{font-size:11px;font-weight:650;opacity:.62;font-variant-numeric:tabular-nums}
+  .muted-note{font-size:12.5px;color:var(--faint)}
+
+  .meta{
+    display:flex;align-items:center;justify-content:flex-end;gap:6px;
+    margin-top:20px;padding-top:14px;border-top:1px solid var(--line-2);
+    font-size:11.5px;color:#a3adc0;
+  }
+  .meta svg{width:13px;height:13px}
+
+  /* ---------- examples ---------- */
+  .section-head{margin-bottom:12px}
+  .section-head h2{font-size:14px;font-weight:680;letter-spacing:-.01em}
+  .section-head p{margin-top:2px;font-size:12.5px;color:var(--muted)}
+
+  .example-grid{display:grid;grid-template-columns:1fr;gap:11px}
+  .example{
+    display:block;width:100%;text-align:left;
+    padding:14px 15px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow-sm);
+    transition:border-color .18s ease, box-shadow .18s ease, transform .16s ease, background-color .18s ease;
+  }
+  .example:hover{
+    border-color:#cfd6e6;background:#fdfdff;
+    box-shadow:0 1px 2px rgba(15,23,42,.05), 0 12px 24px -18px rgba(15,23,42,.5);
+    transform:translateY(-1px);
+  }
+  .example:focus-visible{box-shadow:var(--ring);border-color:var(--accent)}
+  .example-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .example-title{font-size:13px;font-weight:650;letter-spacing:-.005em}
+  .example-tag{
+    flex:0 0 auto;font-size:10.5px;font-weight:600;letter-spacing:.01em;
+    padding:3px 9px;border-radius:999px;border:1px solid;white-space:nowrap;
+  }
+  .tag-scam{background:var(--danger-soft);border-color:var(--danger-line);color:#9f1239}
+  .tag-safe{background:var(--ok-soft);border-color:var(--ok-line);color:var(--ok)}
+  .example-text{
+    margin-top:7px;font-size:12.5px;line-height:1.55;color:var(--muted);
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+
+  /* ---------- about ---------- */
+  .about{padding:24px 22px}
+  .about h2{font-size:15px;font-weight:700;letter-spacing:-.015em}
+  .about-intro{margin-top:6px;font-size:13.5px;line-height:1.65;color:var(--muted);max-width:640px}
+
+  .feature-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:20px}
+  .feature{
+    padding:16px;border-radius:var(--radius);
+    background:#fbfcfe;border:1px solid var(--line-2);
+  }
+  .feature-icon{
+    width:32px;height:32px;border-radius:9px;
+    display:grid;place-items:center;
+    background:var(--accent-soft);color:var(--accent);
+  }
+  .feature-icon svg{width:16px;height:16px}
+  .feature h3{margin-top:10px;font-size:13px;font-weight:650;letter-spacing:-.005em}
+  .feature p{margin-top:5px;font-size:12.5px;line-height:1.6;color:var(--muted)}
+
+  .scope{
+    margin-top:20px;padding-top:16px;border-top:1px solid var(--line-2);
+    font-size:12px;line-height:1.65;color:var(--faint);
+  }
+  .scope strong{color:var(--muted);font-weight:650}
+
+  /* ---------- footer ---------- */
+  .site-footer{
+    border-top:1px solid var(--line);
+    background:rgba(255,255,255,.6);
+    padding-block:18px;
+    text-align:center;
+    font-size:11.5px;color:var(--faint);
+  }
+
+  /* ---------- animations ---------- */
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes shimmer{0%{background-position:100% 50%}100%{background-position:0 50%}}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  }
+
+  /* ---------- responsive ---------- */
+  @media (min-width:640px){
+    .example-grid{grid-template-columns:1fr 1fr}
+    .feature-grid{grid-template-columns:repeat(3,1fr)}
+    main{padding-block:44px 64px}
+  }
+  @media (max-width:560px){
+    .header-nav .nav-link{display:none}
+    .card{padding:18px}
+    .score{text-align:left;margin-left:0;width:100%;display:flex;align-items:baseline;gap:8px}
+    .score-label{margin-top:0}
+    .brand-sub{display:none}
+  }
+</style>
+</head>
+<body id="top">
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="ScamLens home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">ScamLens</span>
+          <span class="brand-sub">Indian SMS &amp; WhatsApp Scam Detector</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="Secondary">
+        <a class="nav-link" href="#how">How it works</a>
+        <span class="pill pill-ok">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          Zero-retention
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============ MAIN ============ -->
+  <main class="wrap">
+
+    <section class="hero">
+      <h1>Check a message before you tap.</h1>
+      <p>Paste an English or Hinglish SMS / WhatsApp message. ScamLens returns a risk score and highlights the exact words that pushed it up.</p>
+    </section>
+
+    <!-- input -->
+    <section class="card" aria-labelledby="input-label">
+      <div class="row-between">
+        <label class="label" id="input-label" for="msg">Message</label>
+        <span class="counter" id="counter" aria-live="polite">0 / 1000</span>
+      </div>
+
+      <textarea
+        id="msg"
+        class="textarea"
+        rows="5"
+        maxlength="1200"
+        spellcheck="true"
+        placeholder="e.g. Dear customer your SBI YONO account will be blocked today. Update PAN at http://bit.ly/…"
+        aria-describedby="limit-note"
+      ></textarea>
+
+      <p class="hint" id="limit-note" hidden>Message exceeds the 1,000-character limit — shorten it before analyzing.</p>
+
+      <div class="row-between actions">
+        <button type="button" id="clear-btn" class="btn btn-ghost" disabled>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+          Clear
+        </button>
+
+        <button type="button" id="analyze-btn" class="btn btn-primary" disabled>
+          <span class="spinner" aria-hidden="true"></span>
+          <svg class="icon btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.3-4.3"/>
+          </svg>
+          <span class="btn-label">Analyze message</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- error -->
+    <div class="alert" id="alert" role="alert" hidden>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" x2="12" y1="8" y2="12"/>
+        <line x1="12" x2="12.01" y1="16" y2="16"/>
+      </svg>
+      <p id="alert-text"></p>
+      <button type="button" class="alert-close" id="alert-close" aria-label="Dismiss error">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- loading -->
+    <section class="card skeleton" id="skeleton" hidden aria-hidden="true">
+      <div class="sk-top">
+        <div class="sk sk-badge"></div>
+        <div class="sk sk-score"></div>
+      </div>
+      <div class="sk sk-bar"></div>
+      <div class="sk sk-block"></div>
+    </section>
+
+    <!-- result -->
+    <div id="result" aria-live="polite"></div>
+
+    <!-- examples -->
+    <section class="examples" aria-labelledby="examples-title">
+      <div class="section-head">
+        <h2 id="examples-title">Try an example</h2>
+        <p>Click any card to load it into the box above.</p>
+      </div>
+      <div class="example-grid" id="example-grid"></div>
+    </section>
+
+    <!-- about -->
+    <section class="card about" id="how" aria-labelledby="how-title">
+      <h2 id="how-title">How ScamLens works</h2>
+      <p class="about-intro">
+        ScamLens helps everyday users and families check suspicious messages — fake bank KYC locks,
+        electricity cutoff threats, UPI cashback lures, parcel customs fees, and part-time job traps —
+        before clicking a link or sharing an OTP.
+      </p>
+
+      <div class="feature-grid">
+        <div class="feature">
+          <span class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="16" height="16" x="4" y="4" rx="2"/>
+              <rect width="6" height="6" x="9" y="9" rx="1"/>
+              <path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/>
+              <path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/>
+            </svg>
+          </span>
+          <h3>Model-based screening</h3>
+          <p>Links, phone numbers, and rupee amounts are normalized, then scored by a TF-IDF + logistic regression classifier tuned for high scam recall.</p>
+        </div>
+
+        <div class="feature">
+          <span class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </span>
+          <h3>Word-level explainability</h3>
+          <p>The exact English and Hinglish phrases that raised the risk score — KYC urgency, disconnection threats, unverified links — are highlighted in place.</p>
+        </div>
+
+        <div class="feature">
+          <span class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </span>
+          <h3>Zero-retention privacy</h3>
+          <p>Messages are processed strictly in memory. They are never stored in a database, written to disk, or recorded in server access logs.</p>
+        </div>
+      </div>
+
+      <p class="scope">
+        <strong>Scope &amp; safety note:</strong>
+        Version 0.1 supports English and Romanized Hindi (Hinglish) text up to 1,000 characters.
+        Images, screenshots, and voice calls are not analyzed. Always verify urgent banking or
+        utility alerts directly through your provider's official app or helpline.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="wrap">ScamLens v0.1 — Messages are analyzed in memory and never saved or logged.</div>
+  </footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------ */
+  /*  Config                                                             */
+  /* ------------------------------------------------------------------ */
+  var MAX_CHARS = 1000;
+  var API_BASE  = (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost')
+    ? 'http://127.0.0.1:8000'
+    : 'https://scamlens-api-production.up.railway.app';
+  var TIMEOUT   = 12000;
+
+  var EXAMPLES = [
+    {
+      id: 'electricity-hinglish',
+      title: 'Electricity Cutoff Threat',
+      tag: 'Likely Scam',
+      kind: 'scam',
+      text: 'Priye grahak aapka bijli connection aaj raat 9:30 baje cut kar diya jayega kyonki aapka pichla bill update nahi hua hai. Turant call karein 9876543210.'
+    },
+    {
+      id: 'kyc-bank-en',
+      title: 'Bank KYC Suspension',
+      tag: 'Likely Scam',
+      kind: 'scam',
+      text: 'Dear customer your SBI YONO account will be blocked today. Please update your PAN card immediately at http://bit.ly/sbi-pan-update'
+    },
+    {
+      id: 'hdfc-otp-safe',
+      title: 'Genuine Bank OTP',
+      tag: 'Genuine',
+      kind: 'safe',
+      text: '184920 is your OTP for transaction of Rs 1,450.00 on your HDFC Bank Card ending 8219 at Amazon. OTP is valid for 10 mins. Do NOT share OTP with anyone.'
+    },
+    {
+      id: 'amazon-delivery-safe',
+      title: 'Courier Delivery Update',
+      tag: 'Genuine',
+      kind: 'safe',
+      text: 'Your Amazon order 402-9182374-1029384 containing Wireless Mouse is out for delivery today. Delivery associate will call before arrival.'
+    }
+  ];
+
+  /* ------------------------------------------------------------------ */
+  /*  Elements                                                           */
+  /* ------------------------------------------------------------------ */
+  var $ = function (id) { return document.getElementById(id); };
+
+  var elTextarea  = $('msg');
+  var elCounter   = $('counter');
+  var elLimitNote = $('limit-note');
+  var elClear     = $('clear-btn');
+  var elAnalyze   = $('analyze-btn');
+  var elBtnLabel  = elAnalyze.querySelector('.btn-label');
+  var elAlert     = $('alert');
+  var elAlertText = $('alert-text');
+  var elAlertClose= $('alert-close');
+  var elSkeleton  = $('skeleton');
+  var elResult    = $('result');
+  var elExamples  = $('example-grid');
+
+  var state = {
+    loading: false,
+    lastText: '',
+    lastData: null
+  };
+
+  /* ------------------------------------------------------------------ */
+  /*  Helpers                                                            */
+  /* ------------------------------------------------------------------ */
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, function (ch) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch];
+    });
+  }
+
+  function isInt(n) { return typeof n === 'number' && isFinite(n) && Math.floor(n) === n; }
+
+  /** Split text into plain / highlighted segments from API spans. */
+  function buildSegments(text, spans) {
+    var clean = (Array.isArray(spans) ? spans : [])
+      .filter(function (s) {
+        return s && isInt(s.start) && isInt(s.end) &&
+               s.start >= 0 && s.end > s.start && s.end <= text.length;
+      })
+      .sort(function (a, b) { return a.start - b.start; });
+
+    var out = [];
+    var cursor = 0;
+
+    for (var i = 0; i < clean.length; i++) {
+      var s = clean[i];
+      if (s.start < cursor) continue;                    // overlapping — skip
+      if (s.start > cursor) {
+        out.push({ text: text.slice(cursor, s.start), hl: false });
+      }
+      out.push({
+        text: text.slice(s.start, s.end),
+        hl: true,
+        weight: typeof s.weight === 'number' ? s.weight : 0
+      });
+      cursor = s.end;
+    }
+    if (cursor < text.length) {
+      out.push({ text: text.slice(cursor), hl: false });
+    }
+    return out;
+  }
+
+  function segmentsToHtml(text, spans) {
+    return buildSegments(text, spans).map(function (seg) {
+      var safe = escapeHtml(seg.text);
+      if (!seg.hl) return safe;
+      return '<mark title="Risk weight +' + seg.weight.toFixed(2) + '">' + safe + '</mark>';
+    }).join('');
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  UI state sync                                                      */
+  /* ------------------------------------------------------------------ */
+  function syncUI() {
+    var raw = elTextarea.value;
+    var len = raw.length;
+    var over = len > MAX_CHARS;
+    var empty = raw.trim().length === 0;
+
+    elCounter.textContent = len + ' / ' + MAX_CHARS;
+    elCounter.classList.toggle('is-over', over);
+    elLimitNote.hidden = !over;
+    elTextarea.classList.toggle('is-over', over);
+
+    elAnalyze.disabled = state.loading || empty || over;
+    elClear.disabled   = state.loading || len === 0;
+  }
+
+  function setLoading(on) {
+    state.loading = on;
+    elAnalyze.classList.toggle('is-loading', on);
+    elBtnLabel.textContent = on ? 'Analyzing…' : 'Analyze message';
+    elSkeleton.hidden = !on;
+    elAnalyze.setAttribute('aria-busy', on ? 'true' : 'false');
+    syncUI();
+  }
+
+  function showError(msg) {
+    elAlertText.textContent = msg;
+    elAlert.hidden = false;
+  }
+  function clearError() {
+    elAlert.hidden = true;
+    elAlertText.textContent = '';
+  }
+  function clearResult() {
+    elResult.innerHTML = '';
+    state.lastText = '';
+    state.lastData = null;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  Result rendering                                                   */
+  /* ------------------------------------------------------------------ */
+  function renderResult(text, data) {
+    var isScam = !!data.is_scam;
+    var confidence = Number(data.confidence);
+    if (!isFinite(confidence)) confidence = 0;
+    var score = Math.max(0, Math.min(100, Math.round(confidence * 100)));
+
+    var spans = Array.isArray(data.suspicious_words) ? data.suspicious_words : [];
+    var label = data.label || (isScam ? 'Likely Scam' : 'Looks Safe');
+
+    var note = isScam
+      ? 'Suspicious scam patterns detected'
+      : 'No significant scam threat detected';
+
+    var advice = isScam
+      ? 'Avoid clicking links, calling unverified numbers, or sharing OTPs and UPI PINs.'
+      : 'Still verify the sender before transferring money or sharing sensitive information.';
+
+    var chipsHtml;
+    if (spans.length) {
+      chipsHtml = spans.map(function (s) {
+        var w = typeof s.weight === 'number' ? s.weight : Number(s.weight) || 0;
+        return '<span class="chip">' +
+                 '<span>' + escapeHtml(s.word == null ? '' : s.word) + '</span>' +
+                 '<span class="chip-w">+' + w.toFixed(2) + '</span>' +
+               '</span>';
+      }).join('');
+    } else {
+      chipsHtml = '<p class="muted-note">No suspicious keywords or high-risk links detected in this message.</p>';
+    }
+
+    var iconSvg = isScam
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+          '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>' +
+          '<path d="M12 8v4"/><path d="M12 16h.01"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+          '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>' +
+          '<path d="m9 12 2 2 4-4"/></svg>';
+
+    var metaHtml = '';
+    if (typeof data.processing_time_ms === 'number' && isFinite(data.processing_time_ms)) {
+      metaHtml =
+        '<div class="meta">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>' +
+          '<span>Analyzed in ' + data.processing_time_ms.toFixed(1) + ' ms</span>' +
+        '</div>';
+    }
+
+    elResult.innerHTML =
+      '<section class="card result ' + (isScam ? 'result--scam' : 'result--safe') + '">' +
+
+        '<div class="verdict">' +
+          '<div class="verdict-icon" aria-hidden="true">' + iconSvg + '</div>' +
+          '<div class="verdict-body">' +
+            '<div class="verdict-row">' +
+              '<span class="badge">' + escapeHtml(label) + '</span>' +
+              '<span class="verdict-note">' + note + '</span>' +
+            '</div>' +
+            '<p class="verdict-sub">' + advice + '</p>' +
+          '</div>' +
+          '<div class="score">' +
+            '<span class="score-num">' + score + '<span>%</span></span>' +
+            '<span class="score-label">Scam risk</span>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="meter" role="progressbar" aria-label="Scam risk score" ' +
+             'aria-valuenow="' + score + '" aria-valuemin="0" aria-valuemax="100">' +
+          '<div class="meter-fill" style="width:' + score + '%"></div>' +
+        '</div>' +
+
+        '<div class="block">' +
+          '<div class="block-head">' +
+            '<span class="block-title">Message breakdown</span>' +
+            (spans.length
+              ? '<span class="block-hint">Hover a highlight to see its risk weight</span>'
+              : '') +
+          '</div>' +
+          '<div class="message-view">' + segmentsToHtml(text, spans) + '</div>' +
+        '</div>' +
+
+        '<div class="block">' +
+          '<div class="block-head"><span class="block-title">Flagged signals</span></div>' +
+          '<div class="chips">' + chipsHtml + '</div>' +
+        '</div>' +
+
+        metaHtml +
+      '</section>';
+
+    // gentle scroll on small screens
+    if (window.innerWidth < 720) {
+      elResult.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  API call                                                           */
+  /* ------------------------------------------------------------------ */
+  function extractErrorMessage(body, status) {
+    if (body && typeof body === 'object') {
+      if (typeof body.detail === 'string' && body.detail.trim()) return body.detail;
+      if (Array.isArray(body.detail) && body.detail.length && body.detail[0] && body.detail[0].msg) {
+        return String(body.detail[0].msg).replace(/^Value error,\s*/i, '');
+      }
+    }
+    return 'The server returned HTTP ' + status + '.';
+  }
+
+  function predict(text) {
+    if (typeof fetch !== 'function') {
+      return Promise.reject(new Error('This browser does not support the Fetch API.'));
+    }
+
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, TIMEOUT);
+
+    return fetch(API_BASE + '/api/predict', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: text }),
+      signal: controller.signal
+    })
+    .then(function (res) {
+      return res.json()
+        .catch(function () { return null; })
+        .then(function (body) {
+          if (!res.ok) throw new Error(extractErrorMessage(body, res.status));
+          if (!body || typeof body !== 'object') {
+            throw new Error('The server returned an unexpected response.');
+          }
+          return body;
+        });
+    })
+    .catch(function (err) {
+      if (err && err.name === 'AbortError') {
+        throw new Error('The request timed out. Please try again.');
+      }
+      if (err && err.message && err.message !== 'Failed to fetch') throw err;
+      throw new Error(
+        'Could not reach the ScamLens API at ' + API_BASE +
+        '. Make sure the backend is running, then try again.'
+      );
+    })
+    .then(function (data) {
+      clearTimeout(timer);
+      return data;
+    }, function (err) {
+      clearTimeout(timer);
+      throw err;
+    });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  Actions                                                            */
+  /* ------------------------------------------------------------------ */
+  function analyze() {
+    var text = elTextarea.value;
+    if (!text.trim() || text.length > MAX_CHARS || state.loading) return;
+
+    clearError();
+    clearResult();
+    setLoading(true);
+
+    predict(text).then(function (data) {
+      state.lastText = text;
+      state.lastData = data;
+      renderResult(text, data);
+    }).catch(function (err) {
+      showError(err && err.message ? err.message : 'Something went wrong while analyzing the message.');
+    }).then(function () {
+      setLoading(false);
+    });
+  }
+
+  function clearAll() {
+    elTextarea.value = '';
+    clearError();
+    clearResult();
+    syncUI();
+    elTextarea.focus();
+  }
+
+  function loadExample(text) {
+    elTextarea.value = text;
+    clearError();
+    clearResult();
+    syncUI();
+    elTextarea.focus();
+    elTextarea.setSelectionRange(text.length, text.length);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  Examples rendering                                                 */
+  /* ------------------------------------------------------------------ */
+  function renderExamples() {
+    elExamples.innerHTML = EXAMPLES.map(function (ex) {
+      var tagClass = ex.kind === 'scam' ? 'tag-scam' : 'tag-safe';
+      return '<button type="button" class="example" data-text="' +
+               escapeHtml(ex.text) +
+             '">' +
+               '<span class="example-top">' +
+                 '<span class="example-title">' + escapeHtml(ex.title) + '</span>' +
+                 '<span class="example-tag ' + tagClass + '">' + escapeHtml(ex.tag) + '</span>' +
+               '</span>' +
+               '<span class="example-text">' + escapeHtml(ex.text) + '</span>' +
+             '</button>';
+    }).join('');
+
+    elExamples.addEventListener('click', function (e) {
+      var btn = e.target.closest('.example');
+      if (!btn) return;
+      loadExample(btn.getAttribute('data-text'));
+    });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  Events                                                             */
+  /* ------------------------------------------------------------------ */
+  elTextarea.addEventListener('input', function () {
+    clearError();
+    syncUI();
+  });
+
+  elTextarea.addEventListener('keydown', function (e) {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+      e.preventDefault();
+      analyze();
+    }
+  });
+
+  elAnalyze.addEventListener('click', analyze);
+  elClear.addEventListener('click', clearAll);
+  elAlertClose.addEventListener('click', clearError);
+
+  /* ------------------------------------------------------------------ */
+  /*  Init                                                               */
+  /* ------------------------------------------------------------------ */
+  renderExamples();
+  syncUI();
+})();
+</script>
+</body>
+</html>

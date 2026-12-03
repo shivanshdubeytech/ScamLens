@@ -3,6 +3,7 @@ import { ShieldCheck, Lock, AlertCircle, X } from "lucide-react";
 import MessageForm from "./components/MessageForm";
 import ExamplePresets from "./components/ExamplePresets";
 import ResultCard from "./components/ResultCard";
+import AboutSection from "./components/AboutSection";
 import { predictMessage } from "./lib/api";
 
 export default function App() {
@@ -72,10 +73,18 @@ export default function App() {
             </div>
           </div>
 
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">
-            <Lock className="h-3.5 w-3.5" />
-            Zero-Retention Privacy
-          </span>
+          <div className="flex items-center gap-3">
+            <a
+              href="#about"
+              className="text-xs font-medium text-slate-600 hover:text-indigo-600 transition"
+            >
+              About
+            </a>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">
+              <Lock className="h-3.5 w-3.5" />
+              Zero-Retention Privacy
+            </span>
+          </div>
         </div>
       </header>
 
@@ -135,6 +144,8 @@ export default function App() {
           selectedText={message}
           onSelectExample={handleSelectExample}
         />
+
+        <AboutSection />
       </main>
 
       {/* Footer */}

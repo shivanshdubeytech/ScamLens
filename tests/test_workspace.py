@@ -83,6 +83,7 @@ def test_frontend_scaffold_files_exist():
         "src/components/MessageForm.jsx",
         "src/components/ExamplePresets.jsx",
         "src/components/ResultCard.jsx",
+        "src/components/AboutSection.jsx",
         ".env.example",
     ]
     for rel_file in required_files:

@@ -14,9 +14,10 @@ COPY requirements-api.txt .
 RUN pip install --no-cache-dir --upgrade pip \
     && pip install --no-cache-dir -r requirements-api.txt
 
-# Copy backend application, ML modules, and training split
+# Copy backend application, ML modules, frontend index.html, and training split
 COPY src/ ./src/
 COPY api/ ./api/
+COPY index.html ./index.html
 COPY data/processed/train.csv ./data/processed/train.csv
 
 # Build and serialize baseline_pipeline.pkl inside the image

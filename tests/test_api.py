@@ -7,6 +7,15 @@ from api.main import app
 from api.schemas import MAX_MESSAGE_LENGTH
 
 
+def test_root_serves_frontend_index_html():
+    """Verify GET / serves the standalone index.html UI cleanly."""
+    with TestClient(app) as client:
+        resp = client.get("/")
+        assert resp.status_code == 200
+        assert "text/html" in resp.headers.get("content-type", "")
+        assert "ScamLens" in resp.text
+
+
 def test_api_lifespan_health_check_reports_model_loaded():
     """Verify /api/health reports healthy and model_loaded=True inside lifespan context."""
     with TestClient(app) as client:

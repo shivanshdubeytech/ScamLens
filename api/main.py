@@ -3,12 +3,13 @@
 from contextlib import asynccontextmanager
 import logging
 import os
+from pathlib import Path
 import time
 from typing import Optional
 from fastapi import FastAPI, HTTPException, Request, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 from sklearn.pipeline import Pipeline
 
 from api.schemas import HealthResponse, PredictRequest, PredictResponse
@@ -16,6 +17,7 @@ from src.models.baseline import load_baseline_model
 from src.models.explain import predict_and_explain
 
 APP_VERSION = "0.1.0"
+INDEX_HTML_PATH = Path(__file__).resolve().parent.parent / "index.html"
 
 logger = logging.getLogger("scamlens.api")
 if not logger.handlers:
@@ -97,6 +99,14 @@ async def sanitized_validation_exception_handler(request: Request, exc: RequestV
         status_code=422,
         content={"detail": sanitized_errors},
     )
+
+
+@app.get("/", include_in_schema=False)
+def serve_frontend():
+    """Serve the standalone ScamLens frontend UI when index.html is present."""
+    if INDEX_HTML_PATH.exists():
+        return FileResponse(INDEX_HTML_PATH, media_type="text/html")
+    return {"message": "ScamLens API is running. Visit /docs for OpenAPI documentation."}
 
 
 @app.get("/api/health", response_model=HealthResponse, tags=["System"])

@@ -13,7 +13,7 @@ Following the Model Cards for Model Reporting framework (Mitchell et al., 2019).
   2. `tfidf`: `TfidfVectorizer` (word n-grams `(1, 2)`, `sublinear_tf=True`, `min_df=2`, `max_features=10000`)
   3. `classifier`: `LogisticRegression` (`C=1.0`, `class_weight='balanced'`, `solver='lbfgs'`, `random_state=42`)
 - **Developer:** Shivansh
-- **Release Date:** November 2026
+- **Release Date:** December 2026
 - **License:** Open Source (MIT)
 
 ---
@@ -157,5 +157,17 @@ Both pipelines were evaluated identically on `data/processed/test.csv` (1,075 sa
 
 ## 11. Known Limitations
 1. **Novel Phrasing:** Completely unprecedented scam scripts using novel vocabulary may evade detection until added to the training corpus.
-2. **Spelling Noise:** Heavy typographic distortions designed to evade filters may reduce TF-IDF matching efficiency (benchmarked against Sentence Transformers in M3.4).
+2. **Spelling Noise:** Heavy typographic distortions designed to evade filters may reduce TF-IDF matching efficiency (benchmarked against `all-MiniLM-L6-v2` in M3.4).
+3. **Scope Constraints (v0.1):** Covers English and Romanized Hindi (Hinglish) text up to 1,000 characters; native Indic scripts (Devanagari, Tamil, etc.) and screenshots/audio are out of scope in v0.1.
+
+---
+
+## 12. Retraining & Verification
+To retrain and verify the model after adding new scam examples to `data/raw/indian_scam_messages.csv`:
+```bash
+python -m src.data.prepare_splits
+python -m src.models.baseline
+python -m src.models.evaluate
+pytest
+```
 

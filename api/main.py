@@ -47,7 +47,8 @@ async def lifespan(fastapi_app: FastAPI):
     """Load the ML pipeline once on startup and release cleanly on shutdown."""
     fastapi_app.state.model = _load_model_safely()
     yield
-    fastapi_app.state.model = None
+    if hasattr(fastapi_app.state, "model"):
+        delattr(fastapi_app.state, "model")
 
 
 app = FastAPI(

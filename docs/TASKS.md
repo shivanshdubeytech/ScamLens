@@ -190,7 +190,7 @@ This document breaks down the ScamLens project into manageable, focused tasks (3
 - **Concepts learned:** Frontend CDN deployment, CORS configuration, environment variables.
 - **Docs to update:** `README.md`.
 
-### Task M7.3: Comprehensive Documentation & Model Card Finalization
+### Task M7.3: Comprehensive Documentation & Model Card Finalization [COMPLETED]
 - **Description:** Finalize `README.md` (with live links, architecture diagram, local setup instructions under 10 min [NFR4], and demo visual), `docs/MODEL_CARD.md`, `docs/DATASET.md`, `docs/DECISIONS.md`, and `LEARNING.md`.
 - **Done when:** All planned documentation files are populated with final results, honest metrics, failure modes, and installation instructions tested on a fresh clone.
 - **Concepts learned:** Technical writing, AI model cards (Mitchell et al.), open-source project presentation.

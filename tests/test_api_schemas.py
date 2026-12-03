@@ -5,8 +5,6 @@ from pydantic import ValidationError
 from api.main import APP_VERSION, app
 from api.schemas import MAX_MESSAGE_LENGTH, PredictRequest, PredictResponse, SuspiciousWord
 
-client = TestClient(app)
-
 
 def test_predict_request_validation_rejects_empty_whitespace_and_oversized():
     """Verify Pydantic PredictRequest enforces 1..1000 non-whitespace bounds."""
@@ -48,39 +46,41 @@ def test_predict_response_schema_serialization():
 
 def test_health_endpoint_and_openapi_docs():
     """Verify GET /api/health, OpenAPI spec paths, and /docs Swagger UI availability."""
-    health_resp = client.get("/api/health")
-    assert health_resp.status_code == 200
-    data = health_resp.json()
-    assert data["status"] == "healthy"
-    assert data["version"] == APP_VERSION
-    assert isinstance(data["model_loaded"], bool)
+    with TestClient(app) as client:
+        health_resp = client.get("/api/health")
+        assert health_resp.status_code == 200
+        data = health_resp.json()
+        assert data["status"] == "healthy"
+        assert data["version"] == APP_VERSION
+        assert isinstance(data["model_loaded"], bool)
 
-    openapi_resp = client.get("/openapi.json")
-    assert openapi_resp.status_code == 200
-    spec = openapi_resp.json()
-    assert spec["openapi"].startswith("3.1")
-    assert "/api/health" in spec["paths"]
-    assert "/api/predict" in spec["paths"]
+        openapi_resp = client.get("/openapi.json")
+        assert openapi_resp.status_code == 200
+        spec = openapi_resp.json()
+        assert spec["openapi"].startswith("3.1")
+        assert "/api/health" in spec["paths"]
+        assert "/api/predict" in spec["paths"]
 
-    docs_resp = client.get("/docs")
-    assert docs_resp.status_code == 200
+        docs_resp = client.get("/docs")
+        assert docs_resp.status_code == 200
 
 
 def test_predict_endpoint_validation_status_codes():
     """Verify POST /api/predict validates payloads via Pydantic and returns 422 on invalid input."""
-    valid_resp = client.post("/api/predict", json={"text": "Update KYC immediately"})
-    assert valid_resp.status_code == 200
-    body = valid_resp.json()
-    assert set(body.keys()) == {
-        "label",
-        "is_scam",
-        "confidence",
-        "suspicious_words",
-        "processing_time_ms",
-    }
+    with TestClient(app) as client:
+        valid_resp = client.post("/api/predict", json={"text": "Update KYC immediately"})
+        assert valid_resp.status_code == 200
+        body = valid_resp.json()
+        assert set(body.keys()) == {
+            "label",
+            "is_scam",
+            "confidence",
+            "suspicious_words",
+            "processing_time_ms",
+        }
 
-    empty_resp = client.post("/api/predict", json={"text": "   "})
-    assert empty_resp.status_code == 422
+        empty_resp = client.post("/api/predict", json={"text": "   "})
+        assert empty_resp.status_code == 422
 
-    too_long_resp = client.post("/api/predict", json={"text": "x" * (MAX_MESSAGE_LENGTH + 1)})
-    assert too_long_resp.status_code == 422
+        too_long_resp = client.post("/api/predict", json={"text": "x" * (MAX_MESSAGE_LENGTH + 1)})
+        assert too_long_resp.status_code == 422

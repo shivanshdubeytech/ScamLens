@@ -78,4 +78,7 @@
 - **Build-Time Frontend Env Injection:** Vite bakes `VITE_API_URL` directly into static JS bundles during `npm run build`, so production API URLs must be configured before building on Vercel.
 - **Cross-Origin Preflight (`CORS`):** Hosting UI and API on separate HTTPS domains triggers browser `OPTIONS` preflights requiring exact origin matching in backend `CORS_ORIGINS`.
 - **CDN Security & Privacy Headers:** Configuring `Referrer-Policy: no-referrer` and `X-Content-Type-Options: nosniff` in `web/vercel.json` hardens static delivery on Vercel.
+- **Fresh-Clone Onboarding (`NFR4`):** Explicitly documenting `python -m src.models.baseline` before `uvicorn` prevents HTTP 503 surprises when `.pkl` artifacts are gitignored.
+- **Honest Model Card Reporting:** Documenting exact failure postmortems, dataset biases, and out-of-scope limits builds real engineering credibility over inflated accuracy claims.
+- **Automated Documentation Checks:** Testing that every planned document and ADR exists prevents documentation drift as the codebase evolves.
 

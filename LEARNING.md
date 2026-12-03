@@ -48,4 +48,7 @@
 - **Local Attribution ($\text{TF-IDF} \times \text{Weight}$):** Multiplying active TF-IDF weights by linear model coefficients quantifies how much each specific token pushed an individual message toward Scam.
 - **Reverse Span Mapping to Raw Text:** Reusing the preprocessor regexes (`URL_REGEX`, `PHONE_REGEX`, `AMOUNT_REGEX`) maps normalized `<url>`/`<phone>` tokens back to exact `[start, end)` character offsets in the user's raw text.
 - **Non-Overlapping Display Spans:** Filtering out overlapping lower-ranked bigrams/unigrams and standalone grammar stopwords prevents broken UI highlights and keeps explanations focused on actionable triggers.
+- **Property-Invariant Testing for NLP:** Asserting universal rules (`0 <= start < end <= len(text)`, exact substring match, and zero interval overlap) catches edge-case bugs across emojis, ALL-CAPS, and arbitrary corpus samples.
+- **Boundary Input Hardening:** Explicitly guarding `None`, empty, whitespace, and punctuation-only inputs guarantees explainers return `[]` rather than crashing API handlers.
+- **Preserving Original Case in Explanations:** Slicing `raw_text[start:end]` after case-insensitive regex matching lets the UI highlight the user's exact text (`"KYC"`, `"HTTP://..."`) without altering it.
 

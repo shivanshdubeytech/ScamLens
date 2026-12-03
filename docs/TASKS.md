@@ -118,7 +118,7 @@ This document breaks down the ScamLens project into manageable, focused tasks (3
 - **Concepts learned:** Local vs. global explainability, token attribution mapping.
 - **Docs to update:** `docs/MODEL_CARD.md`, `LEARNING.md`.
 
-### Task M4.3: Explainability Unit & Edge Case Testing
+### Task M4.3: Explainability Unit & Edge Case Testing [COMPLETED]
 - **Description:** Write comprehensive unit tests for the explanation module (messages with zero suspicious words, safe messages with isolated keywords, all-caps messages, punctuation variations).
 - **Done when:** `pytest tests/test_explainability.py` passes 100% of test cases without index errors or null outputs.
 - **Concepts learned:** Robust test coverage for NLP explainability pipelines.

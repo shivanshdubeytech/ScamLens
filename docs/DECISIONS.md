@@ -61,3 +61,9 @@
 - **Decision:** Centralize coefficient extraction in `src/models/explain.py` via `_extract_scam_coefficients()`, explicitly deriving sign polarity from `list(pipeline.classes_).index("scam")` and ranking filtered features with `_get_ranked_features()`.
 - **Consequences:** Guarantees positive weights always indicate scam risk (`<url>` `+6.4123`, `<phone>` `+6.3181`, `<amount>` `+3.1902`, `karein` `+2.6231`) and provides a shared foundation for per-message local explainability in M4.2.
 
+## ADR 010: Explainability Span Invariants & Stopword Display Filtering
+- **Date:** 2026-12-03
+- **Context:** UI word highlighting relies on exact `[start, end)` character slices in the user's raw text. Edge cases such as emojis, ALL-CAPS text, overlapping bigrams/unigrams, and high-weight English filler words (`"your"`, `"for"`) can corrupt slice boundaries or confuse users.
+- **Decision:** Enforce non-overlapping span selection in `explain_message()`, match raw substrings case-insensitively while slicing original casing (`text[start:end]`), skip standalone English grammar words (`_EXPLANATION_STOPWORDS`) by default for display clarity, and verify all invariants across empty, emoji, all-caps, and 50 real corpus samples in `tests/test_explainability.py`.
+- **Consequences:** Frontend highlighting is guaranteed never to receive out-of-bounds, overlapping, or misaligned character indices, while keeping the underlying classifier weights untouched.
+

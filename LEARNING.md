@@ -36,4 +36,7 @@
 - **The Limits of Sparse Lexical Features:** Linear models on TF-IDF struggle when legitimate transactional notifications borrow vocabulary from cybercrime (e.g. tax refunds, salary deposits, delivery OTPs).
 - **Conversational Decoy Scams:** Attacks lacking high-urgency keywords (`"Sorry I missed your call"`) require sentence-level semantic understanding rather than keyword counting.
 - **Holdout Validation as Reality Check:** Evaluating on 35 locked challenge messages proved 100% scam interception while pinpointing financial alert over-sensitivity as the exact target for model iteration.
+- **Dense Sentence Embeddings vs. Sparse TF-IDF:** Mapping messages to 384-dimensional `all-MiniLM-L6-v2` vectors captures semantic meaning beyond exact keyword overlap, achieving 94.16% precision and 91.19% recall on `test.csv`.
+- **Regularization & Class Weighting on Dense Vectors:** Tuning `C=5.0` without aggressive `class_weight='balanced'` prevents dense linear boundaries from over-inflating false positives on unit-normalized embeddings.
+- **Separating Transformer Weights from Pickled Classifiers:** Keeping custom sklearn transformers in dedicated importable modules and lazily caching the neural encoder avoids `__main__` pickle crashes and keeps serialized artifacts tiny.
 

@@ -90,7 +90,7 @@ This document breaks down the ScamLens project into manageable, focused tasks (3
 - **Concepts learned:** Qualitative error analysis, model blindspots, distribution shift.
 - **Docs to update:** `docs/MODEL_CARD.md`, `docs/DECISIONS.md`, `LEARNING.md`.
 
-### Task M3.3: Comparison Model Training (Sentence Embeddings)
+### Task M3.3: Comparison Model Training (Sentence Embeddings) [COMPLETED]
 - **Description:** Implement a comparative pipeline using a lightweight multilingual/English sentence transformer (e.g., `all-MiniLM-L6-v2` or `paraphrase-multilingual-MiniLM-L12-v2`) to generate embeddings and train a linear/MLP classifier.
 - **Done when:** The embedding-based model is trained, evaluated on the identical test split, and produces test predictions.
 - **Concepts learned:** Dense vector embeddings vs. sparse lexical features, multilingual transfer, semantic representations.

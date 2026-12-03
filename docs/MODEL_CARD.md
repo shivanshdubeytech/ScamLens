@@ -116,14 +116,29 @@ To understand model blind spots beyond raw percentages, all 16 test set misclass
 
 ---
 
-## 8. Ethical Considerations & Privacy Guarantees
+## 8. Comparison Model: Sentence Embeddings + Logistic Regression (M3.3)
+
+To evaluate whether dense semantic sentence representations improve upon sparse TF-IDF n-grams, a comparative model was trained and evaluated on the exact same `train.csv` and `test.csv` splits:
+- **Encoder:** Pre-trained `all-MiniLM-L6-v2` (384-dimensional dense sentence embeddings).
+- **Classifier:** `LogisticRegression(C=5.0, solver='lbfgs', random_state=42)`.
+- **Test Set Results (`test.csv`, $\tau = 0.50$):**
+  - **Accuracy:** **97.86%** (1,052 / 1,075)
+  - **Precision (Scam):** **94.16%** ($\ge 90\%$ target met)
+  - **Recall (Scam):** **91.19%** (145 / 159 caught; $\ge 90\%$ target met)
+  - **F1-Score:** **0.9265**
+  - **ROC-AUC Score:** **0.9930**
+  - **Confusion Matrix:** `TP = 145, FP = 9, TN = 907, FN = 14`
+
+---
+
+## 9. Ethical Considerations & Privacy Guarantees
 - **Zero Data Retention (NFR2):** Neither the FastAPI backend nor the inference pipeline stores, logs, or transmits user message content.
 - **Class Balancing:** `class_weight='balanced'` ensures minority fraud patterns are not drowned out by the safe majority.
 - **Hard Negative Awareness:** Model is trained on genuine bank debit alerts and transaction OTPs to minimize disruptive False Positives.
 
 ---
 
-## 6. Known Limitations
+## 10. Known Limitations
 1. **Novel Phrasing:** Completely unprecedented scam scripts using novel vocabulary may evade detection until added to the training corpus.
-2. **Spelling Noise:** Heavy typographic distortions designed to evade filters may reduce TF-IDF matching efficiency (evaluated in M3 with Sentence Transformers).
+2. **Spelling Noise:** Heavy typographic distortions designed to evade filters may reduce TF-IDF matching efficiency (benchmarked against Sentence Transformers in M3.4).
 

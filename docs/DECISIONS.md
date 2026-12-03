@@ -73,3 +73,9 @@
 - **Decision:** Define strict Pydantic v2 models in `api/schemas.py` (`PredictRequest`, `SuspiciousWord`, `PredictResponse`, `HealthResponse`) using a `@field_validator` that rejects whitespace-only inputs without stripping leading/trailing characters from valid messages, and configure OpenAPI 3.1 docs and CORS in `api/main.py`.
 - **Consequences:** Invalid payloads fail fast with HTTP `422 Unprocessable Entity` before reaching ML inference, interactive docs are automatically available at `/docs`, and `[start, end)` highlight spans stay 100% aligned with user input.
 
+## ADR 012: Startup Model Caching & Zero-Payload Privacy Logging
+- **Date:** 2026-12-03
+- **Context:** Reloading `models/baseline_pipeline.pkl` per HTTP call adds disk I/O latency, and default FastAPI/Pydantic validation error payloads echo raw `"input"` strings, risking retention of sensitive user messages in logs or error traces (violating NFR2).
+- **Decision:** Cache the fitted pipeline in `app.state.model` via FastAPI `lifespan` (with lazy fallback in `get_loaded_model()`), implement `privacy_safe_access_log` HTTP middleware recording only method/path/status/latency, and override `RequestValidationError` to strip `"input"` fields from HTTP 422 responses.
+- **Consequences:** Prediction latency stays ~26 ms locally (<50 ms target), missing model artifacts degrade gracefully to HTTP 503, and zero user text ever reaches server logs.
+

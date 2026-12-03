@@ -24,6 +24,9 @@ pip install -r requirements.txt
 
 # Run automated test suite
 pytest
+
+# Start FastAPI backend locally (Swagger UI at http://127.0.0.1:8000/docs)
+uvicorn api.main:app --reload
 ```
 
 ## Model Comparison & Benchmark Results

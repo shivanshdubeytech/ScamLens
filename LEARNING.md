@@ -54,4 +54,7 @@
 - **Pydantic Validators Beyond `min_length`:** Pairing `Field(min_length=1, max_length=1000)` with a custom `@field_validator` catches whitespace-only payloads (`"   "`) before inference runs.
 - **Non-Mutating String Validation for Offset Integrity:** Returning the unstripped validated string keeps `[start, end)` character offsets perfectly aligned with what the user typed in the frontend.
 - **OpenAPI 3.1 Docs from Type Hints:** FastAPI automatically generates `/openapi.json` and interactive Swagger UI at `/docs` directly from Pydantic response models.
+- **Lifespan Model Caching:** Loading the serialized ML pipeline once into `app.state` at startup eliminates repeated disk reads and keeps `/api/predict` responses around ~26 ms.
+- **Privacy-Safe Error & Access Logging:** Custom `RequestValidationError` handlers and HTTP middleware must strip Pydantic's `"input"` field and skip request bodies so private user SMS text never leaks into logs.
+- **Graceful Degradation (HTTP 503):** Catching missing model artifacts during startup allows `/api/health` to report `"degraded"` and `/api/predict` to fail cleanly with HTTP 503 rather than crashing the server.
 

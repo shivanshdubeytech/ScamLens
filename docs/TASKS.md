@@ -134,7 +134,7 @@ This document breaks down the ScamLens project into manageable, focused tasks (3
 - **Concepts learned:** REST API design, Pydantic validation, OpenAPI 3.1 specifications.
 - **Docs to update:** `docs/ARCHITECTURE.md`, `docs/DECISIONS.md`.
 
-### Task M5.2: Inference Pipeline Integration & Error Handling
+### Task M5.2: Inference Pipeline Integration & Error Handling [COMPLETED]
 - **Description:** Connect the trained ML pipeline and explainer into the FastAPI route; implement strict validation (FR1: max length limit, FR5: clear errors for empty/whitespace inputs, NFR2: ensure request payload is not logged to disk/console).
 - **Done when:** `POST /api/predict` returns predictions under 50ms locally; empty input returns HTTP 422 with a descriptive error; oversized input returns HTTP 400/422.
 - **Concepts learned:** ML model serving, middleware, input sanitization, zero-logging privacy compliance.

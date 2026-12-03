@@ -1,16 +1,22 @@
 import { useState } from "react";
-import { ShieldCheck, Lock } from "lucide-react";
+import { ShieldCheck, Lock, AlertCircle, X } from "lucide-react";
 import MessageForm from "./components/MessageForm";
 import ExamplePresets from "./components/ExamplePresets";
 import ResultCard from "./components/ResultCard";
+import { predictMessage } from "./lib/api";
 
 export default function App() {
   const [message, setMessage] = useState("");
   const [result, setResult] = useState(null);
   const [analyzedText, setAnalyzedText] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
 
   const handleChangeMessage = (nextText) => {
     setMessage(nextText);
+    if (error) {
+      setError(null);
+    }
     if (result) {
       setResult(null);
       setAnalyzedText("");
@@ -21,16 +27,30 @@ export default function App() {
     setMessage("");
     setResult(null);
     setAnalyzedText("");
+    setError(null);
   };
 
   const handleSelectExample = (exampleText) => {
     setMessage(exampleText);
     setResult(null);
     setAnalyzedText("");
+    setError(null);
   };
 
-  const handleAnalyze = () => {
-    // Live FastAPI fetch client, loading spinner, and error states wired in Task M6.4
+  const handleAnalyze = async (textToAnalyze) => {
+    setIsLoading(true);
+    setError(null);
+    try {
+      const response = await predictMessage(textToAnalyze);
+      setAnalyzedText(textToAnalyze);
+      setResult(response);
+    } catch (err) {
+      setResult(null);
+      setAnalyzedText("");
+      setError(err?.message || "Something went wrong while analyzing the message.");
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -67,10 +87,49 @@ export default function App() {
             onChange={handleChangeMessage}
             onSubmit={handleAnalyze}
             onClear={handleClear}
+            isLoading={isLoading}
           />
         </section>
 
-        {result && <ResultCard analyzedText={analyzedText} result={result} />}
+        {/* Dismissible Error Banner */}
+        {error && (
+          <div
+            role="alert"
+            className="flex items-start justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800"
+          >
+            <div className="flex items-start gap-2.5">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
+              <p>{error}</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setError(null)}
+              aria-label="Dismiss error"
+              className="rounded-md p-1 text-rose-600 hover:bg-rose-100 transition"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+        )}
+
+        {/* Loading Skeleton */}
+        {isLoading && (
+          <section
+            aria-label="Analyzing message"
+            className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4 animate-pulse"
+          >
+            <div className="flex items-center justify-between">
+              <div className="h-6 w-44 rounded-full bg-slate-200" />
+              <div className="h-7 w-16 rounded-md bg-slate-200" />
+            </div>
+            <div className="h-2.5 w-full rounded-full bg-slate-100" />
+            <div className="h-20 w-full rounded-xl bg-slate-100" />
+          </section>
+        )}
+
+        {!isLoading && result && (
+          <ResultCard analyzedText={analyzedText} result={result} />
+        )}
 
         <ExamplePresets
           selectedText={message}

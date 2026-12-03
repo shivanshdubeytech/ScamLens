@@ -168,7 +168,7 @@ This document breaks down the ScamLens project into manageable, focused tasks (3
 - **Concepts learned:** Text span highlighting in React, accessible color contrast (WCAG), feedback indicators.
 - **Docs to update:** `README.md`.
 
-### Task M6.4: API Client, Error States & Loading UX
+### Task M6.4: API Client, Error States & Loading UX [COMPLETED]
 - **Description:** Connect the UI to the FastAPI backend with error handling (network failure, validation errors, backend down alert) and loading skeletons/spinners.
 - **Done when:** Submitting a message triggers an analysis state; errors display clean dismissible alerts; successful response renders in under 1 second.
 - **Concepts learned:** Asynchronous state handling, error boundary UX, user feedback.

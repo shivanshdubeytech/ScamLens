@@ -69,4 +69,7 @@
 - **XSS-Safe Span Slicing:** Sorting API `[start, end)` intervals ascending and rendering `<mark>` JSX nodes instead of `dangerouslySetInnerHTML` prevents script injection while highlighting exact offsets.
 - **Accessible Verdict Design:** Pairing high-contrast colors with icons (`ShieldAlert`/`ShieldCheck`), ARIA `role="progressbar"`, and descriptive labels keeps risk indicators clear for all users.
 - **Defensive UI Bounds Checking:** Filtering out negative, overlapping, or out-of-range offsets in `buildHighlightSegments()` ensures React rendering never crashes even on malformed payloads.
+- **Async Fetch Lifecycle & Timeouts:** Pairing `AbortController` timeouts with `try / finally` guarantees timers clear and `isLoading` resets cleanly even when networks drop.
+- **Environment-Driven API Clients:** Reading `import.meta.env.VITE_API_URL` lets one frontend build seamlessly switch between local `127.0.0.1:8000` and production HTTPS endpoints.
+- **FastAPI Error Normalization:** Parsing both Pydantic 422 `detail` arrays and 503 string errors surfaces clear, actionable messages inside dismissible UI alerts.
 

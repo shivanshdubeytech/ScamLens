@@ -34,6 +34,7 @@ npm install
 npm run dev
 ```
 - Features a controlled 1,000-character message composer with live character counter and 4 clickable Indian scam/safe preset example cards.
+- Displays verdict badge (`Scam`/`Safe`), risk confidence bar, and inline highlighted suspicious words with weight tooltips.
 
 ## Model Comparison & Benchmark Results
 Both models were benchmarked identically on the independent 1,075-sample test set (`data/processed/test.csv`) at threshold $\tau = 0.50$:

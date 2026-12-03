@@ -2,20 +2,35 @@ import { useState } from "react";
 import { ShieldCheck, Lock } from "lucide-react";
 import MessageForm from "./components/MessageForm";
 import ExamplePresets from "./components/ExamplePresets";
+import ResultCard from "./components/ResultCard";
 
 export default function App() {
   const [message, setMessage] = useState("");
+  const [result, setResult] = useState(null);
+  const [analyzedText, setAnalyzedText] = useState("");
+
+  const handleChangeMessage = (nextText) => {
+    setMessage(nextText);
+    if (result) {
+      setResult(null);
+      setAnalyzedText("");
+    }
+  };
 
   const handleClear = () => {
     setMessage("");
+    setResult(null);
+    setAnalyzedText("");
   };
 
   const handleSelectExample = (exampleText) => {
     setMessage(exampleText);
+    setResult(null);
+    setAnalyzedText("");
   };
 
   const handleAnalyze = () => {
-    // Result display & FastAPI integration wired in Tasks M6.3 & M6.4
+    // Live FastAPI fetch client, loading spinner, and error states wired in Task M6.4
   };
 
   return (
@@ -49,11 +64,13 @@ export default function App() {
         <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <MessageForm
             message={message}
-            onChange={setMessage}
+            onChange={handleChangeMessage}
             onSubmit={handleAnalyze}
             onClear={handleClear}
           />
         </section>
+
+        {result && <ResultCard analyzedText={analyzedText} result={result} />}
 
         <ExamplePresets
           selectedText={message}

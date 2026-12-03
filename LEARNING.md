@@ -66,4 +66,7 @@
 - **Controlled React Forms:** Binding `<textarea>` `value` and `onChange` to `useState` keeps the live character counter, Clear button, and Analyze button disable state synchronized automatically.
 - **Preset Example UX (`FR4`):** Lifting `message` state into `App.jsx` lets clickable example cards populate the composer with one click without DOM manipulation.
 - **Client-Side Guardrails:** Enforcing the 1,000-character limit and whitespace checks in the UI provides instant visual feedback before issuing API requests.
+- **XSS-Safe Span Slicing:** Sorting API `[start, end)` intervals ascending and rendering `<mark>` JSX nodes instead of `dangerouslySetInnerHTML` prevents script injection while highlighting exact offsets.
+- **Accessible Verdict Design:** Pairing high-contrast colors with icons (`ShieldAlert`/`ShieldCheck`), ARIA `role="progressbar"`, and descriptive labels keeps risk indicators clear for all users.
+- **Defensive UI Bounds Checking:** Filtering out negative, overlapping, or out-of-range offsets in `buildHighlightSegments()` ensures React rendering never crashes even on malformed payloads.
 

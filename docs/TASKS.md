@@ -162,7 +162,7 @@ This document breaks down the ScamLens project into manageable, focused tasks (3
 - **Concepts learned:** Controlled form components, state management in React.
 - **Docs to update:** `README.md`.
 
-### Task M6.3: Results Display & Highlighted Suspicious Tokens (FR3)
+### Task M6.3: Results Display & Highlighted Suspicious Tokens (FR3) [COMPLETED]
 - **Description:** Build the result display component showing the verdict badge (`Scam` in red / `Safe` in green), confidence gauge/progress bar, and a highlighted text rendering component that highlights flagged suspicious tokens in the user's message.
 - **Done when:** On receiving an API response, the UI displays the verdict badge, confidence score, and visually highlights suspicious words inside the text snippet with tooltip explanations.
 - **Concepts learned:** Text span highlighting in React, accessible color contrast (WCAG), feedback indicators.

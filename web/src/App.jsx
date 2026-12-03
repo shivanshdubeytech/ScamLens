@@ -1,6 +1,23 @@
+import { useState } from "react";
 import { ShieldCheck, Lock } from "lucide-react";
+import MessageForm from "./components/MessageForm";
+import ExamplePresets from "./components/ExamplePresets";
 
 export default function App() {
+  const [message, setMessage] = useState("");
+
+  const handleClear = () => {
+    setMessage("");
+  };
+
+  const handleSelectExample = (exampleText) => {
+    setMessage(exampleText);
+  };
+
+  const handleAnalyze = () => {
+    // Result display & FastAPI integration wired in Tasks M6.3 & M6.4
+  };
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
       {/* Header */}
@@ -27,19 +44,21 @@ export default function App() {
         </div>
       </header>
 
-      {/* Main Content Shell */}
-      <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8">
+      {/* Main Content */}
+      <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 space-y-6">
         <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="text-base font-semibold text-slate-900">
-            Check a suspicious message
-          </h2>
-          <p className="mt-1 text-sm text-slate-600">
-            Paste an English or Hinglish message (KYC alerts, electricity bill warnings, UPI cashback offers, or delivery updates) to inspect risk score and suspicious words.
-          </p>
-          <div className="mt-6 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-sm text-slate-500">
-            Message input, example cards, and word highlighter will be connected in Tasks M6.2–M6.4.
-          </div>
+          <MessageForm
+            message={message}
+            onChange={setMessage}
+            onSubmit={handleAnalyze}
+            onClear={handleClear}
+          />
         </section>
+
+        <ExamplePresets
+          selectedText={message}
+          onSelectExample={handleSelectExample}
+        />
       </main>
 
       {/* Footer */}

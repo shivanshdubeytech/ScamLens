@@ -77,6 +77,9 @@ def test_frontend_scaffold_files_exist():
         "src/index.css",
         "src/App.jsx",
         "src/lib/utils.js",
+        "src/data/examples.js",
+        "src/components/MessageForm.jsx",
+        "src/components/ExamplePresets.jsx",
     ]
     for rel_file in required_files:
         file_path = web_dir / rel_file

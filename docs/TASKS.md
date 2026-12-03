@@ -156,7 +156,7 @@ This document breaks down the ScamLens project into manageable, focused tasks (3
 - **Concepts learned:** Modern React toolchain, Vite build system, utility-first CSS.
 - **Docs to update:** `README.md`.
 
-### Task M6.2: Core UI Components & Preset Examples (FR4)
+### Task M6.2: Core UI Components & Preset Examples (FR4) [COMPLETED]
 - **Description:** Build message input text area with character counter, "Analyze" button, and 4 clickable preset example cards (Electricity bill scam, KYC bank scam, genuine HDFC OTP, genuine delivery alert).
 - **Done when:** Clicking any example card populates the text area instantly, and character count dynamically updates.
 - **Concepts learned:** Controlled form components, state management in React.

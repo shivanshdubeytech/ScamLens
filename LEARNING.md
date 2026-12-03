@@ -63,4 +63,7 @@
 - **Vite + React Tooling:** Vite serves fast ES-module updates in development (`npm run dev`) and bundles minified static assets into `web/dist/` for CDN deployment (`npm run build`).
 - **Tailwind CSS v4 Integration:** Importing `@tailwindcss/vite` compiles utility classes directly from JSX without separate configuration files and prunes unused CSS automatically.
 - **Composable UI Class Helpers:** Combining `clsx` and `tailwind-merge` (`cn()`) lets reusable components override Tailwind styles cleanly without specificity conflicts.
+- **Controlled React Forms:** Binding `<textarea>` `value` and `onChange` to `useState` keeps the live character counter, Clear button, and Analyze button disable state synchronized automatically.
+- **Preset Example UX (`FR4`):** Lifting `message` state into `App.jsx` lets clickable example cards populate the composer with one click without DOM manipulation.
+- **Client-Side Guardrails:** Enforcing the 1,000-character limit and whitespace checks in the UI provides instant visual feedback before issuing API requests.
 

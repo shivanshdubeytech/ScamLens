@@ -128,7 +128,7 @@ This document breaks down the ScamLens project into manageable, focused tasks (3
 
 ## Milestone M5: REST API (FastAPI Backend)
 
-### Task M5.1: API Schemas & Endpoint Definition
+### Task M5.1: API Schemas & Endpoint Definition [COMPLETED]
 - **Description:** Set up a FastAPI application with Pydantic request/response models (`PredictRequest` with message text and length validator, `PredictResponse` with `label`, `confidence`, `suspicious_words`, `processing_time_ms`).
 - **Done when:** `POST /api/predict` and `GET /api/health` are defined and visible on interactive OpenAPI docs (`/docs`).
 - **Concepts learned:** REST API design, Pydantic validation, OpenAPI 3.1 specifications.

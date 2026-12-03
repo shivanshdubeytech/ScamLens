@@ -164,3 +164,9 @@ sequenceDiagram
 3. **DoS Prevention (FR1):**
    - Inputs exceeding 1,000 characters are rejected at the edge before preprocessing to prevent resource exhaustion.
 
+---
+
+## 6. Implemented Backend Modules (M5.1)
+- **`api/schemas.py`:** Defines Pydantic v2 models `PredictRequest` (1–1,000 non-whitespace chars without mutating valid offsets), `SuspiciousWord`, `PredictResponse`, and `HealthResponse`.
+- **`api/main.py`:** Initializes the `FastAPI` instance with OpenAPI 3.1 docs (`/docs`, `/openapi.json`), CORS middleware (`CORS_ORIGINS` env var), `GET /api/health`, and `POST /api/predict`.
+

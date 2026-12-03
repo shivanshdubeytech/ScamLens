@@ -67,3 +67,9 @@
 - **Decision:** Enforce non-overlapping span selection in `explain_message()`, match raw substrings case-insensitively while slicing original casing (`text[start:end]`), skip standalone English grammar words (`_EXPLANATION_STOPWORDS`) by default for display clarity, and verify all invariants across empty, emoji, all-caps, and 50 real corpus samples in `tests/test_explainability.py`.
 - **Consequences:** Frontend highlighting is guaranteed never to receive out-of-bounds, overlapping, or misaligned character indices, while keeping the underlying classifier weights untouched.
 
+## ADR 011: Non-Mutating Pydantic Input Validation & API Contract Enforcement
+- **Date:** 2026-12-03
+- **Context:** The FastAPI backend must reject empty, whitespace-only, or oversized (`> 1000` chars) messages while preserving exact character offsets for downstream UI highlighting.
+- **Decision:** Define strict Pydantic v2 models in `api/schemas.py` (`PredictRequest`, `SuspiciousWord`, `PredictResponse`, `HealthResponse`) using a `@field_validator` that rejects whitespace-only inputs without stripping leading/trailing characters from valid messages, and configure OpenAPI 3.1 docs and CORS in `api/main.py`.
+- **Consequences:** Invalid payloads fail fast with HTTP `422 Unprocessable Entity` before reaching ML inference, interactive docs are automatically available at `/docs`, and `[start, end)` highlight spans stay 100% aligned with user input.
+

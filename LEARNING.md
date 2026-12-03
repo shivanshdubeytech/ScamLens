@@ -51,4 +51,7 @@
 - **Property-Invariant Testing for NLP:** Asserting universal rules (`0 <= start < end <= len(text)`, exact substring match, and zero interval overlap) catches edge-case bugs across emojis, ALL-CAPS, and arbitrary corpus samples.
 - **Boundary Input Hardening:** Explicitly guarding `None`, empty, whitespace, and punctuation-only inputs guarantees explainers return `[]` rather than crashing API handlers.
 - **Preserving Original Case in Explanations:** Slicing `raw_text[start:end]` after case-insensitive regex matching lets the UI highlight the user's exact text (`"KYC"`, `"HTTP://..."`) without altering it.
+- **Pydantic Validators Beyond `min_length`:** Pairing `Field(min_length=1, max_length=1000)` with a custom `@field_validator` catches whitespace-only payloads (`"   "`) before inference runs.
+- **Non-Mutating String Validation for Offset Integrity:** Returning the unstripped validated string keeps `[start, end)` character offsets perfectly aligned with what the user typed in the frontend.
+- **OpenAPI 3.1 Docs from Type Hints:** FastAPI automatically generates `/openapi.json` and interactive Swagger UI at `/docs` directly from Pydantic response models.
 

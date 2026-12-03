@@ -63,3 +63,22 @@ def test_architecture_documentation_contracts():
     for section in required_sections:
         assert section in content, f"Missing required specification in ARCHITECTURE.md: {section}"
 
+
+def test_frontend_scaffold_files_exist():
+    """Verify that React + Vite + Tailwind frontend files exist in web/."""
+    project_root = Path(__file__).resolve().parent.parent
+    web_dir = project_root / "web"
+
+    required_files = [
+        "package.json",
+        "vite.config.js",
+        "index.html",
+        "src/main.jsx",
+        "src/index.css",
+        "src/App.jsx",
+        "src/lib/utils.js",
+    ]
+    for rel_file in required_files:
+        file_path = web_dir / rel_file
+        assert file_path.exists(), f"Missing frontend scaffold file: web/{rel_file}"
+

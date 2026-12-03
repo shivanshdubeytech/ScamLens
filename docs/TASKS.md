@@ -150,7 +150,7 @@ This document breaks down the ScamLens project into manageable, focused tasks (3
 
 ## Milestone M6: User Interface (React + Vite + Tailwind CSS)
 
-### Task M6.1: Frontend Project Scaffolding
+### Task M6.1: Frontend Project Scaffolding [COMPLETED]
 - **Description:** Initialize React app using Vite, Tailwind CSS, and install UI primitives (Lucide icons, shadcn/ui components).
 - **Done when:** Frontend dev server runs (`npm run dev`), displays a clean base layout, and builds cleanly (`npm run build`).
 - **Concepts learned:** Modern React toolchain, Vite build system, utility-first CSS.

@@ -27,6 +27,11 @@ pytest
 
 # Start FastAPI backend locally (Swagger UI at http://127.0.0.1:8000/docs)
 uvicorn api.main:app --reload
+
+# Start React frontend locally (http://localhost:5173)
+cd web
+npm install
+npm run dev
 ```
 
 ## Model Comparison & Benchmark Results

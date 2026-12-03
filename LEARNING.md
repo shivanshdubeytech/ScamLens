@@ -60,4 +60,7 @@
 - **End-to-End TestClient Integration:** Using `with TestClient(app)` exercises FastAPI `lifespan` startup/shutdown, validation, inference, and middleware in a single automated test run.
 - **Automated Privacy Regression Testing:** Attaching an in-memory log handler in `tests/test_api.py` proves that confidential substrings never appear in server logs or HTTP 422 responses.
 - **Latency SLA Assertions (`NFR1`):** Timing consecutive HTTP requests after warmup guarantees production prediction latency stays well below the 1-second response budget.
+- **Vite + React Tooling:** Vite serves fast ES-module updates in development (`npm run dev`) and bundles minified static assets into `web/dist/` for CDN deployment (`npm run build`).
+- **Tailwind CSS v4 Integration:** Importing `@tailwindcss/vite` compiles utility classes directly from JSX without separate configuration files and prunes unused CSS automatically.
+- **Composable UI Class Helpers:** Combining `clsx` and `tailwind-merge` (`cn()`) lets reusable components override Tailwind styles cleanly without specificity conflicts.
 

@@ -178,7 +178,7 @@ This document breaks down the ScamLens project into manageable, focused tasks (3
 
 ## Milestone M7: Deployment, Final Documentation & Polish
 
-### Task M7.1: Backend Containerization & Deployment
+### Task M7.1: Backend Containerization & Deployment [COMPLETED]
 - **Description:** Create a production-ready `Dockerfile` for the FastAPI backend and deploy to Hugging Face Spaces (or Render/Railway).
 - **Done when:** The live backend health check endpoint (`https://<app>/api/health`) responds with HTTP 200 and `/api/predict` returns predictions for test curl requests.
 - **Concepts learned:** Containerization with Docker, cloud deployment of Python ML services.

@@ -55,6 +55,22 @@ Both models were benchmarked identically on the independent 1,075-sample test se
   pytest tests/test_api.py
   ```
 
+## Deployment (Backend Container)
+The FastAPI backend is packaged for Docker deployment (`Dockerfile`, `.dockerignore`, and slim `requirements-api.txt` without PyTorch bloat):
+
+```bash
+# Build and run locally with Docker
+docker build -t scamlens-api .
+docker run -p 7860:7860 -e CORS_ORIGINS="http://localhost:5173" scamlens-api
+
+# Verify live endpoints
+curl https://<your-backend-host>/api/health
+curl -X POST https://<your-backend-host>/api/predict \
+  -H "Content-Type: application/json" \
+  -d '{"text":"Dear customer your SBI account is blocked. Update KYC immediately at http://bit.ly/sbi-pan"}'
+```
+- **Hugging Face Spaces (Docker SDK):** Create a Docker Space, push the repository, and set `CORS_ORIGINS` to your deployed frontend URL (port `7860` is exposed by default).
+
 ## Status
 - **Current Milestone:** M6 Completed (React + Vite + Tailwind Frontend Connected to FastAPI)
 

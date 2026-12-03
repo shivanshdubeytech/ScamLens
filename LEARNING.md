@@ -72,4 +72,7 @@
 - **Async Fetch Lifecycle & Timeouts:** Pairing `AbortController` timeouts with `try / finally` guarantees timers clear and `isLoading` resets cleanly even when networks drop.
 - **Environment-Driven API Clients:** Reading `import.meta.env.VITE_API_URL` lets one frontend build seamlessly switch between local `127.0.0.1:8000` and production HTTPS endpoints.
 - **FastAPI Error Normalization:** Parsing both Pydantic 422 `detail` arrays and 503 string errors surfaces clear, actionable messages inside dismissible UI alerts.
+- **Slim Container Requirements:** Splitting `requirements-api.txt` from research dependencies avoids bundling ~1.5 GB of unused PyTorch weights when serving a 0.43 MB scikit-learn pipeline.
+- **Build-Time Model Serialization:** Running `python -m src.models.baseline` inside `Dockerfile` guarantees containerized environments match exact library versions without committing `.pkl` binaries to Git.
+- **Container Hardening & Privacy:** Running under non-root UID `1000` (`USER user`) and `--no-access-log` satisfies cloud PaaS security policies while keeping user SMS inputs out of stdout logs.
 

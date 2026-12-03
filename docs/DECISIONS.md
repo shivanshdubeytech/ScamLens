@@ -79,3 +79,9 @@
 - **Decision:** Cache the fitted pipeline in `app.state.model` via FastAPI `lifespan` (with lazy fallback in `get_loaded_model()`), implement `privacy_safe_access_log` HTTP middleware recording only method/path/status/latency, and override `RequestValidationError` to strip `"input"` fields from HTTP 422 responses.
 - **Consequences:** Prediction latency stays ~26 ms locally (<50 ms target), missing model artifacts degrade gracefully to HTTP 503, and zero user text ever reaches server logs.
 
+## ADR 013: Slim Production Containerization & Build-Time Model Serialization
+- **Date:** 2026-12-03
+- **Context:** Cloud hosting tiers (e.g., Hugging Face Spaces, Render) have strict memory and build-time limits, while `.gitignore` excludes `models/baseline_pipeline.pkl` from Git history.
+- **Decision:** Create a dedicated `requirements-api.txt` omitting `torch` and `sentence-transformers` (per ADR 008), train `models/baseline_pipeline.pkl` deterministically inside `Dockerfile` (`RUN python -m src.models.baseline`), run under non-root `USER user` (UID `1000`), and pass `--no-access-log` to Uvicorn.
+- **Consequences:** Eliminates ~1.5 GB of unused deep-learning dependencies, guarantees fresh container builds always include an up-to-date model matching exact installed scikit-learn versions, and preserves NFR2 zero-logging in production.
+

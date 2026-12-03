@@ -1,0 +1,27 @@
+# Git & Local Environment
+.git/
+.gitignore
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Frontend & Notebooks (not needed in API container)
+web/
+notebooks/
+docs/
+tests/
+
+# Local data & model artifacts (train.csv copied explicitly; model trained at build time)
+data/raw/
+data/processed/test.csv
+data/processed/holdout_challenge.csv
+models/*.pkl
+models/*.joblib
+logs/
+*.log
+.env
+*.env

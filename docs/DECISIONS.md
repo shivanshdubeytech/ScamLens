@@ -49,3 +49,9 @@
   3. *Borderline Brand Impersonation:* Real courier brands ("Delhivery") without aggressive threat words score near the 0.48–0.50 threshold.
 - **Consequences:** Directs the evaluation of deep semantic representations (Sentence Transformers in M3.3) to test whether semantic sentence embeddings resolve lexical collisions between genuine receipts and extortion scripts.
 
+## ADR 008: Production Model Selection — TF-IDF + Logistic Regression over Sentence Embeddings
+- **Date:** 2026-12-03
+- **Context:** We benchmarked `TF-IDF + Logistic Regression` against `all-MiniLM-L6-v2 + Logistic Regression` on identical test splits, Hinglish error rate, CPU latency, disk footprint, and explainability.
+- **Decision:** Select **TF-IDF + Logistic Regression** as the production serving model for ScamLens v1.
+- **Consequences:** Achieves higher recall (95.60% vs. 91.19%), better Hinglish accuracy (15.0% vs. 25.0% error rate on unseen Hinglish test messages), ~10x faster latency (2.32 ms vs. 24.88 ms), 0.43 MB footprint (vs. 86.70 MB + PyTorch), and direct word-level feature weights for suspicious token highlighting without perturbation overhead.
+

@@ -96,7 +96,7 @@ This document breaks down the ScamLens project into manageable, focused tasks (3
 - **Concepts learned:** Dense vector embeddings vs. sparse lexical features, multilingual transfer, semantic representations.
 - **Docs to update:** `docs/MODEL_CARD.md`, `LEARNING.md`.
 
-### Task M3.4: Comparative Model Benchmark Table
+### Task M3.4: Comparative Model Benchmark Table [COMPLETED]
 - **Description:** Build a comparison table comparing TF-IDF + Logistic Regression vs. Sentence Transformers on latency, model size, test precision, test recall, and Hinglish error rates.
 - **Done when:** A markdown comparison table is added to `docs/MODEL_CARD.md` and `README.md` clearly stating the winner for production deployment with trade-off justification.
 - **Concepts learned:** Performance vs. inference cost trade-offs, model selection criteria.

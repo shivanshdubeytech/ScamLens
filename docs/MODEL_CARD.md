@@ -129,6 +129,17 @@ To evaluate whether dense semantic sentence representations improve upon sparse 
   - **ROC-AUC Score:** **0.9930**
   - **Confusion Matrix:** `TP = 145, FP = 9, TN = 907, FN = 14`
 
+### 8.1 Comparative Benchmark Table (M3.4)
+Both pipelines were evaluated identically on `data/processed/test.csv` (1,075 samples), the 20 unseen Hinglish messages inside `test.csv`, single-message CPU latency, and deployable footprint (`src/models/benchmark.py`):
+
+| Model | Test Precision | Test Recall | F1-Score | ROC-AUC | Hinglish Error Rate | Latency (ms/msg) | Footprint (MB) | Word Explainability |
+|-------|----------------|-------------|----------|---------|---------------------|------------------|----------------|---------------------|
+| **TF-IDF + Logistic Regression (Winner)** | **94.41%** | **95.60%** | **0.9500** | **0.9943** | **15.0% (3/20)** | **2.32 ms** | **0.43 MB** | **Native (word weights)** |
+| `all-MiniLM-L6-v2` + Logistic Regression | 94.16% | 91.19% | 0.9265 | 0.9930 | 25.0% (5/20) | 24.88 ms | 86.70 MB | Indirect (perturbation) |
+
+**Production Winner: TF-IDF + Logistic Regression**
+- Outperforms the sentence embedding model on every metric: +4.41% higher scam recall, lower Hinglish error rate (15% vs. 25%, because `all-MiniLM-L6-v2` is English-trained while TF-IDF learns Romanized Hindi tokens directly), ~10x lower CPU latency (2.32 ms vs. 24.88 ms), ~200x smaller artifact size without PyTorch runtime overhead, and native linear feature weights for instant suspicious-word highlighting.
+
 ---
 
 ## 9. Ethical Considerations & Privacy Guarantees

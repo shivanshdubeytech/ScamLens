@@ -39,4 +39,7 @@
 - **Dense Sentence Embeddings vs. Sparse TF-IDF:** Mapping messages to 384-dimensional `all-MiniLM-L6-v2` vectors captures semantic meaning beyond exact keyword overlap, achieving 94.16% precision and 91.19% recall on `test.csv`.
 - **Regularization & Class Weighting on Dense Vectors:** Tuning `C=5.0` without aggressive `class_weight='balanced'` prevents dense linear boundaries from over-inflating false positives on unit-normalized embeddings.
 - **Separating Transformer Weights from Pickled Classifiers:** Keeping custom sklearn transformers in dedicated importable modules and lazily caching the neural encoder avoids `__main__` pickle crashes and keeps serialized artifacts tiny.
+- **Empirical Model Selection:** Benchmarking showed TF-IDF + Logistic Regression beat `all-MiniLM-L6-v2` on recall (95.60% vs. 91.19%), Hinglish error rate (15% vs. 25%), and latency (2.32 ms vs. 24.88 ms).
+- **Domain Vocabulary Beats Pre-trained English Embeddings on Hinglish:** English-only sentence transformers fragment Romanized Hindi words (`bijli`, `turant`), whereas task-specific n-grams learn them directly.
+- **Latency & Footprint Constraints in Serving:** A 0.43 MB scikit-learn pipeline deploys cleanly without heavy PyTorch dependencies while delivering ~2 ms inference and native word explainability.
 

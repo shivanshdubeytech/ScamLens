@@ -26,16 +26,16 @@ pip install -r requirements.txt
 pytest
 ```
 
-## Baseline Evaluation Results
-Evaluated on the independent 1,075-sample test set (`data/processed/test.csv`) at calibrated threshold $\tau = 0.50$:
-| Metric | Result | Target Benchmark |
-|--------|--------|------------------|
-| **Recall (Scam)** | **95.60%** (152 / 159 caught) | $\ge 90.0\%$ |
-| **Precision (Scam)** | **94.41%** (152 / 161 correct) | $\ge 90.0\%$ |
-| **F1-Score** | **0.9500** | $\ge 0.9000$ |
-| **Accuracy** | **98.51%** | N/A |
-| **ROC-AUC** | **0.9943** | $\ge 0.9500$ |
+## Model Comparison & Benchmark Results
+Both models were benchmarked identically on the independent 1,075-sample test set (`data/processed/test.csv`) at threshold $\tau = 0.50$:
+
+| Model | Test Precision | Test Recall | F1-Score | ROC-AUC | Hinglish Error Rate | Latency (ms/msg) | Footprint (MB) | Word Explainability |
+|-------|----------------|-------------|----------|---------|---------------------|------------------|----------------|---------------------|
+| **TF-IDF + Logistic Regression (Production)** | **94.41%** | **95.60%** | **0.9500** | **0.9943** | **15.0% (3/20)** | **2.32 ms** | **0.43 MB** | **Native (word weights)** |
+| `all-MiniLM-L6-v2` + Logistic Regression | 94.16% | 91.19% | 0.9265 | 0.9930 | 25.0% (5/20) | 24.88 ms | 86.70 MB | Indirect (perturbation) |
+
+**Why TF-IDF + Logistic Regression wins for production:** Higher scam recall (95.60% vs. 91.19%), fewer Hinglish errors (15% vs. 25%), ~10x faster CPU inference (2.32 ms), a tiny 0.43 MB deployable footprint without PyTorch overhead, and native word-level weights for transparent suspicious-word highlighting.
 
 ## Status
-- **Current Milestone:** M0 (Repository setup & Scaffolding)
+- **Current Milestone:** M3 Completed (Evaluation, Error Analysis & Model Benchmark)
 

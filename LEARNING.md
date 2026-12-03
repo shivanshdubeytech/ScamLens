@@ -42,4 +42,7 @@
 - **Empirical Model Selection:** Benchmarking showed TF-IDF + Logistic Regression beat `all-MiniLM-L6-v2` on recall (95.60% vs. 91.19%), Hinglish error rate (15% vs. 25%), and latency (2.32 ms vs. 24.88 ms).
 - **Domain Vocabulary Beats Pre-trained English Embeddings on Hinglish:** English-only sentence transformers fragment Romanized Hindi words (`bijli`, `turant`), whereas task-specific n-grams learn them directly.
 - **Latency & Footprint Constraints in Serving:** A 0.43 MB scikit-learn pipeline deploys cleanly without heavy PyTorch dependencies while delivering ~2 ms inference and native word explainability.
+- **Global Coefficient Inspection:** Mapping `LogisticRegression.coef_` back to `TfidfVectorizer.get_feature_names_out()` confirms `<url>` (`+6.41`) and `<phone>` (`+6.32`) are the strongest fraud predictors.
+- **Class Sign Alignment:** Verifying `pipeline.classes_.index("scam")` guarantees positive coefficients consistently correspond to scam risk regardless of label sort order.
+- **Hinglish & Conversational Polarity:** The linear model naturally separates Hinglish call-to-action scams (`karein` `+2.62`) from personal conversational safe words (`i` `-4.66`, `my` `-2.21`, `ok` `-1.56`).
 

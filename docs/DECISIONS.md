@@ -55,3 +55,9 @@
 - **Decision:** Select **TF-IDF + Logistic Regression** as the production serving model for ScamLens v1.
 - **Consequences:** Achieves higher recall (95.60% vs. 91.19%), better Hinglish accuracy (15.0% vs. 25.0% error rate on unseen Hinglish test messages), ~10x faster latency (2.32 ms vs. 24.88 ms), 0.43 MB footprint (vs. 86.70 MB + PyTorch), and direct word-level feature weights for suspicious token highlighting without perturbation overhead.
 
+## ADR 009: Coefficient-to-Feature Extraction & Sign Alignment
+- **Date:** 2026-12-03
+- **Context:** Extracting global suspicious and safe tokens from `LogisticRegression` requires aligning `coef_[0]` with `TfidfVectorizer.get_feature_names_out()` and ensuring sign consistency across training runs.
+- **Decision:** Centralize coefficient extraction in `src/models/explain.py` via `_extract_scam_coefficients()`, explicitly deriving sign polarity from `list(pipeline.classes_).index("scam")` and ranking filtered features with `_get_ranked_features()`.
+- **Consequences:** Guarantees positive weights always indicate scam risk (`<url>` `+6.4123`, `<phone>` `+6.3181`, `<amount>` `+3.1902`, `karein` `+2.6231`) and provides a shared foundation for per-message local explainability in M4.2.
+

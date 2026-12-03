@@ -106,7 +106,7 @@ This document breaks down the ScamLens project into manageable, focused tasks (3
 
 ## Milestone M4: Explainability (Suspicious Word Highlighting)
 
-### Task M4.1: Feature Importance Extraction from Model Weights
+### Task M4.1: Feature Importance Extraction from Model Weights [COMPLETED]
 - **Description:** Extract model coefficients from the trained logistic regression model mapped back to TF-IDF feature names to identify top positive (scam-indicative) and negative (safe-indicative) tokens.
 - **Done when:** A function `get_top_suspicious_features()` returns ranked tokens with their positive weight scores (e.g. "kyc", "electricity", "suspended", "immediately").
 - **Concepts learned:** Interpreting linear model coefficients, feature attributions, model interpretability.

@@ -39,6 +39,14 @@ Both models were benchmarked identically on the independent 1,075-sample test se
 
 **Why TF-IDF + Logistic Regression wins for production:** Higher scam recall (95.60% vs. 91.19%), fewer Hinglish errors (15% vs. 25%), ~10x faster CPU inference (2.32 ms), a tiny 0.43 MB deployable footprint without PyTorch overhead, and native word-level weights for transparent suspicious-word highlighting.
 
+## API Endpoints & Verification
+- `GET /api/health` — Returns service status (`"healthy"` / `"degraded"`) and model readiness.
+- `POST /api/predict` — Accepts `{"text": "..."}` (1–1,000 chars), returns `"Scam"`/`"Safe"`, confidence score, highlighted `suspicious_words` spans, and latency in ms.
+- Run API integration & latency tests (`< 1000 ms` NFR1 & zero-logging NFR2):
+  ```bash
+  pytest tests/test_api.py
+  ```
+
 ## Status
-- **Current Milestone:** M3 Completed (Evaluation, Error Analysis & Model Benchmark)
+- **Current Milestone:** M5 Completed (FastAPI Backend, Explainability & Integration Tests)
 

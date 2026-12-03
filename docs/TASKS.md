@@ -140,7 +140,7 @@ This document breaks down the ScamLens project into manageable, focused tasks (3
 - **Concepts learned:** ML model serving, middleware, input sanitization, zero-logging privacy compliance.
 - **Docs to update:** `README.md`, `docs/DECISIONS.md`.
 
-### Task M5.3: Automated API Testing & Latency Benchmark
+### Task M5.3: Automated API Testing & Latency Benchmark [COMPLETED]
 - **Description:** Write automated integration tests using `httpx` / `TestClient` covering valid scams, safe OTP messages, empty payloads, and verify NFR1 (response latency under 1 second).
 - **Done when:** `pytest tests/test_api.py` passes all tests and asserts execution time < 1000ms.
 - **Concepts learned:** API integration testing, latency benchmarking, regression testing.

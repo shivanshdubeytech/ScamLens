@@ -57,4 +57,7 @@
 - **Lifespan Model Caching:** Loading the serialized ML pipeline once into `app.state` at startup eliminates repeated disk reads and keeps `/api/predict` responses around ~26 ms.
 - **Privacy-Safe Error & Access Logging:** Custom `RequestValidationError` handlers and HTTP middleware must strip Pydantic's `"input"` field and skip request bodies so private user SMS text never leaks into logs.
 - **Graceful Degradation (HTTP 503):** Catching missing model artifacts during startup allows `/api/health` to report `"degraded"` and `/api/predict` to fail cleanly with HTTP 503 rather than crashing the server.
+- **End-to-End TestClient Integration:** Using `with TestClient(app)` exercises FastAPI `lifespan` startup/shutdown, validation, inference, and middleware in a single automated test run.
+- **Automated Privacy Regression Testing:** Attaching an in-memory log handler in `tests/test_api.py` proves that confidential substrings never appear in server logs or HTTP 422 responses.
+- **Latency SLA Assertions (`NFR1`):** Timing consecutive HTTP requests after warmup guarantees production prediction latency stays well below the 1-second response budget.
 

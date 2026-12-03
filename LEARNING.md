@@ -45,4 +45,7 @@
 - **Global Coefficient Inspection:** Mapping `LogisticRegression.coef_` back to `TfidfVectorizer.get_feature_names_out()` confirms `<url>` (`+6.41`) and `<phone>` (`+6.32`) are the strongest fraud predictors.
 - **Class Sign Alignment:** Verifying `pipeline.classes_.index("scam")` guarantees positive coefficients consistently correspond to scam risk regardless of label sort order.
 - **Hinglish & Conversational Polarity:** The linear model naturally separates Hinglish call-to-action scams (`karein` `+2.62`) from personal conversational safe words (`i` `-4.66`, `my` `-2.21`, `ok` `-1.56`).
+- **Local Attribution ($\text{TF-IDF} \times \text{Weight}$):** Multiplying active TF-IDF weights by linear model coefficients quantifies how much each specific token pushed an individual message toward Scam.
+- **Reverse Span Mapping to Raw Text:** Reusing the preprocessor regexes (`URL_REGEX`, `PHONE_REGEX`, `AMOUNT_REGEX`) maps normalized `<url>`/`<phone>` tokens back to exact `[start, end)` character offsets in the user's raw text.
+- **Non-Overlapping Display Spans:** Filtering out overlapping lower-ranked bigrams/unigrams and standalone grammar stopwords prevents broken UI highlights and keeps explanations focused on actionable triggers.
 

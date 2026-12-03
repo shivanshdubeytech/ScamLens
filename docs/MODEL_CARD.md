@@ -142,14 +142,20 @@ Both pipelines were evaluated identically on `data/processed/test.csv` (1,075 sa
 
 ---
 
-## 9. Ethical Considerations & Privacy Guarantees
+## 9. Local Explainability & Token Attribution (M4.2)
+- **Attribution Formula:** For any incoming message, each active TF-IDF feature $i$ receives a local contribution score $\text{TF-IDF}_i(\text{msg}) \times w_i$, where $w_i$ is the learned `LogisticRegression` scam weight.
+- **Span Mapping:** Normalized structural tokens (`<url>`, `<phone>`, `<amount>`) and active unigrams/bigrams with positive contributions are matched back onto exact `[start, end)` character offsets in the raw message (skipping non-overlapping duplicates and standalone English grammar words) so the UI highlights exact original substrings.
+
+---
+
+## 10. Ethical Considerations & Privacy Guarantees
 - **Zero Data Retention (NFR2):** Neither the FastAPI backend nor the inference pipeline stores, logs, or transmits user message content.
 - **Class Balancing:** `class_weight='balanced'` ensures minority fraud patterns are not drowned out by the safe majority.
 - **Hard Negative Awareness:** Model is trained on genuine bank debit alerts and transaction OTPs to minimize disruptive False Positives.
 
 ---
 
-## 10. Known Limitations
+## 11. Known Limitations
 1. **Novel Phrasing:** Completely unprecedented scam scripts using novel vocabulary may evade detection until added to the training corpus.
 2. **Spelling Noise:** Heavy typographic distortions designed to evade filters may reduce TF-IDF matching efficiency (benchmarked against Sentence Transformers in M3.4).
 

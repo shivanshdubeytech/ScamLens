@@ -112,7 +112,7 @@ This document breaks down the ScamLens project into manageable, focused tasks (3
 - **Concepts learned:** Interpreting linear model coefficients, feature attributions, model interpretability.
 - **Docs to update:** `LEARNING.md`, `docs/DECISIONS.md`.
 
-### Task M4.2: Local Explanation per Message
+### Task M4.2: Local Explanation per Message [COMPLETED]
 - **Description:** Build an inference explainer function that tokenizes the incoming message, matches active n-grams/tokens, weights their contribution, and returns an ordered list of suspicious words and their span offsets.
 - **Done when:** Given an input like "Dear customer your SBI account is blocked update KYC immediately", the function returns `["blocked", "KYC", "immediately"]` with confidence weights and character start/end positions.
 - **Concepts learned:** Local vs. global explainability, token attribution mapping.

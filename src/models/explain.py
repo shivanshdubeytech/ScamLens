@@ -3,7 +3,7 @@
 import re
 from typing import Any, Dict, List, Optional, Tuple
 import numpy as np
-from sklearn.pipeline import Pipeline
+from sklearn.pipeline import FeatureUnion, Pipeline
 
 from src.features.preprocess import AMOUNT_REGEX, PHONE_REGEX, URL_REGEX
 from src.models.baseline import DEFAULT_SCAM_THRESHOLD, load_baseline_model, predict_with_threshold
@@ -14,34 +14,73 @@ _SPECIAL_PATTERNS = {
     "<amount>": AMOUNT_REGEX.pattern,
 }
 
+# Stopwords + neutral Hinglish/English fillers that must not surface as top scam triggers
 _EXPLANATION_STOPWORDS = frozenset({
     "a", "an", "and", "are", "as", "at", "be", "by", "for", "from",
     "in", "is", "it", "of", "on", "or", "our", "that", "the", "this",
     "to", "us", "was", "were", "will", "with", "you", "your",
+    "customer", "dear", "sir", "madam", "user",
+    "aapka", "aapko", "aap", "apka", "apko", "baje", "hain", "hai",
+    "mein", "me", "par", "pe", "se", "ko", "ki", "ka", "ke", "aur",
+    "kya", "toh", "bhi", "tha", "thi", "ho", "hoga", "nahi", "bhai",
+    "yaar", "kal", "aaj", "raat", "din", "hua", "hui", "hue", "gaya", "gayi",
 })
+
+SAFE_MIN_HIGHLIGHT_WEIGHT = 0.35
+
+
+def _unwrap_classifier_coefs(clf: Any, classes: List[str]) -> np.ndarray:
+    """Extract linear scam-aligned coefficients from LogisticRegression, LinearSVC, or CalibratedClassifierCV."""
+    sign = 1.0 if classes.index("scam") == 1 else -1.0
+
+    if hasattr(clf, "coef_"):
+        return np.asarray(clf.coef_[0], dtype=float) * sign
+
+    if hasattr(clf, "calibrated_classifiers_") and clf.calibrated_classifiers_:
+        coefs_list = []
+        for cal in clf.calibrated_classifiers_:
+            est = getattr(cal, "estimator", getattr(cal, "base_estimator", None))
+            if est is not None and hasattr(est, "coef_"):
+                coefs_list.append(np.asarray(est.coef_[0], dtype=float) * sign)
+        if coefs_list:
+            return np.mean(coefs_list, axis=0)
+
+    raise ValueError("Classifier does not expose linear coefficients for word explanation.")
+
+
+def _get_word_vectorizer_and_slice(pipeline: Pipeline):
+    """Return (word_vectorizer, start_col, end_col) for either a single TfidfVectorizer or FeatureUnion."""
+    if "tfidf" in pipeline.named_steps:
+        vec = pipeline.named_steps["tfidf"]
+        return vec, 0, len(vec.get_feature_names_out())
+
+    if "features" in pipeline.named_steps:
+        feats = pipeline.named_steps["features"]
+        if isinstance(feats, FeatureUnion):
+            offset = 0
+            for name, trans in feats.transformer_list:
+                n_cols = len(trans.get_feature_names_out())
+                if name == "word":
+                    return trans, offset, offset + n_cols
+                offset += n_cols
+
+    raise ValueError("Pipeline must contain 'tfidf' or 'features' (with 'word' transformer).")
 
 
 def _extract_scam_coefficients(pipeline: Pipeline) -> Tuple[np.ndarray, np.ndarray]:
-    """Return (feature_names, scam_aligned_coefs) from a fitted TF-IDF + LogisticRegression pipeline.
+    """Return (word_feature_names, scam_aligned_coefs) from a fitted pipeline."""
+    if "classifier" not in pipeline.named_steps:
+        raise ValueError("Pipeline must contain 'classifier' step.")
 
-    Positive coefficients always indicate higher probability of 'scam';
-    negative coefficients indicate higher probability of 'safe'.
-    """
-    if "tfidf" not in pipeline.named_steps or "classifier" not in pipeline.named_steps:
-        raise ValueError("Pipeline must contain 'tfidf' and 'classifier' steps.")
-
-    tfidf = pipeline.named_steps["tfidf"]
     clf = pipeline.named_steps["classifier"]
-
     classes = list(pipeline.classes_)
     if "scam" not in classes:
         raise ValueError(f"Expected 'scam' in pipeline classes, found {classes}")
 
-    feature_names = np.asarray(tfidf.get_feature_names_out())
-    # In binary sklearn LogisticRegression, coef_[0] represents log-odds for classes_[1]
-    sign = 1.0 if classes.index("scam") == 1 else -1.0
-    coefs = np.asarray(clf.coef_[0], dtype=float) * sign
-    return feature_names, coefs
+    word_vec, col_start, col_end = _get_word_vectorizer_and_slice(pipeline)
+    feature_names = np.asarray(word_vec.get_feature_names_out())
+    full_coefs = _unwrap_classifier_coefs(clf, classes)
+    return feature_names, full_coefs[col_start:col_end]
 
 
 def _get_ranked_features(
@@ -49,7 +88,7 @@ def _get_ranked_features(
     top_n: int,
     positive: bool,
 ) -> List[Dict[str, Any]]:
-    """Return top_n positive (scam) or negative (safe) features ranked by magnitude."""
+    """Return top_n positive (scam) or negative (safe) word features ranked by magnitude."""
     if top_n <= 0:
         return []
     if pipeline is None:
@@ -114,28 +153,30 @@ def _spans_overlap(span: Tuple[int, int], occupied: List[Tuple[int, int]]) -> bo
     return any(not (end <= occ_start or start >= occ_end) for occ_start, occ_end in occupied)
 
 
+def _is_skippable_feature(feature: str) -> bool:
+    """Skip pure numbers, <num>, single-letter tokens, and all-stopword phrases."""
+    parts = feature.split()
+    if not parts:
+        return True
+    if len(parts) == 1:
+        tok = parts[0]
+        if tok == "<num>" or tok.isdigit():
+            return True
+        if not tok.startswith("<") and len(tok) <= 1:
+            return True
+    if all(part in _EXPLANATION_STOPWORDS or part == "<num>" or part.isdigit() for part in parts):
+        return True
+    return False
+
+
 def explain_message(
     text: str,
     pipeline: Optional[Pipeline] = None,
     top_k: int = 5,
     exclude_stopwords: bool = True,
+    min_weight: float = 0.0,
 ) -> List[Dict[str, Any]]:
-    """Identify the top suspicious words/phrases in a single raw message with character offsets.
-
-    Local contribution for active feature i is computed as:
-        contribution_i = tfidf_value_i * scam_coefficient_i
-
-    Args:
-        text: Raw input message string.
-        pipeline: Fitted baseline pipeline (loads default artifact if None).
-        top_k: Maximum number of non-overlapping suspicious spans to return.
-        exclude_stopwords: Skip standalone English grammar words (e.g., 'your', 'for')
-            so highlights focus on actionable fraud keywords.
-
-    Returns:
-        List of dicts [{'word': str, 'weight': float, 'start': int, 'end': int}] sorted
-        descending by contribution weight.
-    """
+    """Identify the top suspicious words/phrases in a single raw message with character offsets."""
     if not text or not isinstance(text, str) or not text.strip() or top_k <= 0:
         return []
 
@@ -146,17 +187,18 @@ def explain_message(
         raise ValueError("Pipeline must contain 'preprocess' step.")
 
     cleaned_list = pipeline.named_steps["preprocess"].transform([text])
-    X_tfidf = pipeline.named_steps["tfidf"].transform(cleaned_list)
+    word_vec, _, _ = _get_word_vectorizer_and_slice(pipeline)
+    X_word = word_vec.transform(cleaned_list)
     feature_names, coefs = _extract_scam_coefficients(pipeline)
 
-    _, active_cols = X_tfidf.nonzero()
+    _, active_cols = X_word.nonzero()
     contributions: List[Tuple[str, float]] = []
     for col_idx in active_cols:
         feature = str(feature_names[col_idx])
-        if exclude_stopwords and all(part in _EXPLANATION_STOPWORDS for part in feature.split()):
+        if exclude_stopwords and _is_skippable_feature(feature):
             continue
-        weight = float(X_tfidf[0, col_idx]) * float(coefs[col_idx])
-        if weight > 0:
+        weight = float(X_word[0, col_idx]) * float(coefs[col_idx])
+        if weight > max(0.0, min_weight):
             contributions.append((feature, weight))
 
     contributions.sort(key=lambda item: item[1], reverse=True)
@@ -184,35 +226,24 @@ def explain_message(
 def predict_and_explain(
     text: str,
     pipeline: Optional[Pipeline] = None,
-    threshold: float = DEFAULT_SCAM_THRESHOLD,
+    threshold: Optional[float] = None,
     top_k: int = 5,
 ) -> Dict[str, Any]:
     """Run scam classification and local word-level explanation for one message."""
     if pipeline is None:
         pipeline = load_baseline_model()
 
-    labels, probs = predict_with_threshold(pipeline, [text], threshold=threshold)
+    if threshold is None:
+        threshold = getattr(pipeline, "scam_threshold_", DEFAULT_SCAM_THRESHOLD)
+
+    labels, probs = predict_with_threshold(pipeline, [text], threshold=float(threshold))
     scam_prob = float(probs[0])
     is_scam = labels[0] == "scam"
 
+    min_w = 0.0 if is_scam else SAFE_MIN_HIGHLIGHT_WEIGHT
     return {
         "label": "Scam" if is_scam else "Safe",
         "is_scam": is_scam,
         "confidence": round(scam_prob, 4),
-        "suspicious_words": explain_message(text, pipeline=pipeline, top_k=top_k),
+        "suspicious_words": explain_message(text, pipeline=pipeline, top_k=top_k, min_weight=min_w),
     }
-
-
-if __name__ == "__main__":
-    pipe = load_baseline_model()
-    demo_messages = [
-        "Dear customer your SBI account is blocked update KYC immediately",
-        "Dear customer your SBI account is blocked. Update KYC immediately at http://bit.ly/sbi-pan",
-        "Bijli bill update nahi hua. Raat 9:30 baje line cut ho jayegi. Call officer 9876543210",
-        "Your Amazon order is out for delivery today.",
-    ]
-    for msg in demo_messages:
-        res = predict_and_explain(msg, pipeline=pipe)
-        print(f"\nTEXT: {msg}")
-        print(f"RESULT: {res['label']} (confidence={res['confidence']:.2%})")
-        print("SUSPICIOUS WORDS:", res["suspicious_words"])

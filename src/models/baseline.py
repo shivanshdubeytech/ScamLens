@@ -12,6 +12,7 @@ from src.features.preprocess import PreprocessTransformer
 from src.features.vectorizer import build_tfidf_vectorizer
 
 DEFAULT_MODEL_PATH = Path(__file__).resolve().parent.parent.parent / "models" / "baseline_pipeline.pkl"
+V2_MODEL_PATH = Path(__file__).resolve().parent.parent.parent / "models" / "scamlens_v2.0.joblib"
 DEFAULT_TRAIN_PATH = Path(__file__).resolve().parent.parent.parent / "data" / "processed" / "train.csv"
 DEFAULT_SCAM_THRESHOLD = 0.50
 
@@ -109,6 +110,13 @@ def load_baseline_model(model_path: Path = DEFAULT_MODEL_PATH) -> Pipeline:
     if not model_path.exists():
         raise FileNotFoundError(f"Model file not found at {model_path}. Run training first.")
     return joblib.load(model_path)
+
+
+def load_active_model() -> Pipeline:
+    """Load ScamLens v2.0 artifact when available, falling back to baseline_pipeline.pkl."""
+    if V2_MODEL_PATH.exists():
+        return joblib.load(V2_MODEL_PATH)
+    return load_baseline_model(DEFAULT_MODEL_PATH)
 
 
 def predict_with_threshold(

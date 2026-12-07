@@ -1,0 +1,151 @@
+text,label,language,channel,category,source,template_id,split
+Dear customer your SBI YONO account is temporarily suspended. Complete e-KYC in 2 hours at http://sbi-kyc-help.top,scam,en,sms,fake_kyc_bank_block,handwritten,golden_001,golden
+HDFC Bank Alert: Update PAN card today or netbanking will be blocked permanently. Click http://hdfc-pan-upd.cc,scam,en,sms,fake_kyc_bank_block,handwritten,golden_002,golden
+Aapka ICICI khata band hone wala hai. Turant video KYC poori karein http://bit.ly/icici-kyc-99,scam,hinglish,sms,fake_kyc_bank_block,handwritten,golden_003,golden
+"Priye grahak aapka Bank of Baroda ATM block ho gaya hai, chalu karne ke liye call karein 9800000101",scam,hinglish,sms,fake_kyc_bank_block,handwritten,golden_004,golden
+आपका एसबीआई खाता केवाईसी न होने के कारण आज बंद हो जाएगा। तुरंत अपडेट करें http://sbi-upd.xyz,scam,hi,sms,fake_kyc_bank_block,handwritten,golden_005,golden
+Electricity Office: Power connection for your meter will be disconnected tonight 9:30 PM. Call engineer 9800000102,scam,en,sms,electricity_cutoff,handwritten,golden_006,golden
+"Aapke ghar ka bijli bill pichle mahine ka update nahi hua. Raat 10 baje line kaat di jayegi, abhi call karein 9800000103",scam,hinglish,sms,electricity_cutoff,handwritten,golden_007,golden
+"Bijli vibhag chetavani: 2 ghante mein connection cut hoga, officer se turant baat karein 9800000104",scam,hinglish,sms,electricity_cutoff,handwritten,golden_008,golden
+आपका बिजली कनेक्शन आज रात 9 बजे काट दिया जाएगा क्योंकि बिल अपडेट नहीं हुआ। तुरंत कॉल करें 9800000105,scam,hi,sms,electricity_cutoff,handwritten,golden_009,golden
+BSES final disconnection notice! Share last paid bill screenshot on WhatsApp 9800000106 immediately.,scam,en,whatsapp,electricity_cutoff,handwritten,golden_010,golden
+India Post: Your parcel IND772819 is on hold for wrong house number. Pay Rs 29 fee at http://indiapost-fee.top,scam,en,sms,parcel_customs_fee,handwritten,golden_011,golden
+Mumbai Airport Customs: Foreign parcel in your name contains prohibited goods. Call officer 9800000107 now.,scam,en,whatsapp,parcel_customs_fee,handwritten,golden_012,golden
+Delhivery: Aapka parcel warehouse mein ruka hai. Sahi pata update karne ke liye Rs 25 jama karein http://delhivery-pay.site,scam,hinglish,sms,parcel_customs_fee,handwritten,golden_013,golden
+"Customs department notice: Parcel release karne ke liye Rs 18,500 clearance charge dein warna FIR hogi 9800000108",scam,hinglish,whatsapp,parcel_customs_fee,handwritten,golden_014,golden
+आपका कूरियर गलत पते के कारण रुका है। 35 रुपये शुल्क भरकर डिलीवरी पक्की करें http://post-update.cc,scam,hi,sms,parcel_customs_fee,handwritten,golden_015,golden
+"PhonePe Reward: You won Rs 2,500 scratch card! Open PhonePe and enter your UPI PIN to receive cash.",scam,en,whatsapp,upi_cashback_collect,handwritten,golden_016,golden
+"GPay Cashback: Aapke account mein Rs 1,999 bheje gaye hain, receive karne ke liye collect request par PIN daalein.",scam,hinglish,whatsapp,upi_cashback_collect,handwritten,golden_017,golden
+"Paytm Diwali Bonus Rs 3,100 mila hai! Claim karne ke liye QR code scan karke PIN enter karein.",scam,hinglish,whatsapp,upi_cashback_collect,handwritten,golden_018,golden
+"फोनपे की तरफ से आपको 4,000 रुपये का कैशबैक मिला है। पैसे लेने के लिए यूपीआई पिन डालें http://upi-claim.fun",scam,hi,whatsapp,upi_cashback_collect,handwritten,golden_019,golden
+"Amazon Pay refund of Rs 1,499 is ready. Approve UPI collect request within 10 mins.",scam,en,whatsapp,upi_cashback_collect,handwritten,golden_020,golden
+"WFH Part-Time Job: Earn Rs 2,000 to Rs 5,000 daily liking YouTube videos. Join Telegram https://t.me/yt_task_pay",scam,en,whatsapp,part_time_job_task,handwritten,golden_021,golden
+"Ghar baithe hotel review aur Instagram like karke rozana Rs 3,000 kamayein! WhatsApp HR 9800000109",scam,hinglish,whatsapp,part_time_job_task,handwritten,golden_022,golden
+"Simple Telegram prepaid task job, 15 minute mein Rs 1,500 sidhe bank mein! Abhi judein https://t.me/earn_fast9",scam,hinglish,whatsapp,part_time_job_task,handwritten,golden_023,golden
+"घर बैठे मोबाइल से रोज 2,500 रुपये कमाएं, सिर्फ वीडियो लाइक करें। अभी व्हाट्सएप करें 9800000110",scam,hi,whatsapp,part_time_job_task,handwritten,golden_024,golden
+"Amazon partner hiring for online rating tasks. Daily salary Rs 4,000. Contact WhatsApp 9800000111.",scam,en,whatsapp,part_time_job_task,handwritten,golden_025,golden
+KBC Official Winner! Your WhatsApp won Rs 25 Lakh lottery. Call KBC Manager 9800000112 to claim cheque.,scam,en,whatsapp,lottery_kbc,handwritten,golden_026,golden
+Kaun Banega Crorepati lottery mein aapka number Rs 25 Lakh jeeta hai! Prize ke liye call karein 9800000113,scam,hinglish,whatsapp,lottery_kbc,handwritten,golden_027,golden
+"Jio Lucky Draw: Badhai ho! Aapne iPhone 15 aur Rs 10 Lakh jeeta hai. Registration ke liye Rs 2,100 pay karein.",scam,hinglish,whatsapp,lottery_kbc,handwritten,golden_028,golden
+केबीसी लकी ड्रॉ: आपका नंबर 25 लाख रुपये जीता है। इनाम पाने के लिए अभी कॉल करें 9800000114,scam,hi,whatsapp,lottery_kbc,handwritten,golden_029,golden
+"Lucky Bumper Winner! Transfer Rs 1,500 processing fee at http://lottery-release.top to receive Rs 15 Lakh.",scam,en,sms,lottery_kbc,handwritten,golden_030,golden
+"Instant Loan Rs 3,00,000 in 5 mins without CIBIL! Install our APK file here: http://fast-cash-loan.apk.cc",scam,en,whatsapp,loan_app_threat,handwritten,golden_031,golden
+"Loan recovery warning: Agar aaj sham 5 baje tak Rs 8,000 nahi bhara toh saare contacts ko call aur photo bhejenge.",scam,hinglish,whatsapp,loan_app_threat,handwritten,golden_032,golden
+"Bina kagaz aur salary slip ke 2 minute mein Rs 50,000 loan payein. Abhi app install karein http://cash-now.xyz",scam,hinglish,whatsapp,loan_app_threat,handwritten,golden_033,golden
+चेतावनी: आपका लोन बकाया है। तुरंत पैसे जमा करें वरना आपके रिश्तेदारों को फोटो भेजे जाएंगे।,scam,hi,whatsapp,loan_app_threat,handwritten,golden_034,golden
+Pre-approved personal loan at 0% interest! Send Aadhaar & PAN photo on WhatsApp 9800000115.,scam,en,whatsapp,loan_app_threat,handwritten,golden_035,golden
+VIP Intraday Stock Group: 200% guaranteed profit every week! Join free Telegram https://t.me/nifty_jackpot_vip,scam,en,whatsapp,investment_crypto_tip,handwritten,golden_036,golden
+Crypto trading mein paisa double karein sirf 48 ghante mein! Guaranteed return ke liye message karein 9800000116,scam,hinglish,whatsapp,investment_crypto_tip,handwritten,golden_037,golden
+BankNifty sure shot calls aur multibagger stock tips ke liye abhi channel join karein http://bit.ly/stock-vip9,scam,hinglish,whatsapp,investment_crypto_tip,handwritten,golden_038,golden
+"शेयर बाजार में रोज़ 10,000 का पक्का मुनाफा पाएं। आज ही हमारे वीआईपी ग्रुप से जुड़ें https://t.me/share_guru9",scam,hi,whatsapp,investment_crypto_tip,handwritten,golden_039,golden
+"Institutional IPO block deal open! Invest Rs 10,000 and withdraw Rs 45,000 in 3 days: http://ipo-profit.site",scam,en,whatsapp,investment_crypto_tip,handwritten,golden_040,golden
+CBI Cyber Branch Notice: Arrest warrant issued for money laundering parcel. Stay on Skype call or call 9800000117.,scam,en,whatsapp,digital_arrest_police,handwritten,golden_041,golden
+"Mumbai Police Narcotics: Aapke Aadhaar se illegal parcel book hua hai. Digital arrest order hai, turant call karein 9800000118",scam,hinglish,whatsapp,digital_arrest_police,handwritten,golden_042,golden
+"ED / Cyber Crime Notice: Verification ke liye Rs 25,000 refundable security deposit bhejein warna police aayegi.",scam,hinglish,whatsapp,digital_arrest_police,handwritten,golden_043,golden
+सीबीआई नोटिस: आपके आधार कार्ड पर मनी लॉन्ड्रिंग का केस दर्ज हुआ है। गिरफ्तारी से बचने के लिए तुरंत कॉल करें 9800000119,scam,hi,whatsapp,digital_arrest_police,handwritten,golden_044,golden
+Supreme Court Summons: Unverified bank fraud linked to your PAN. Call Investigating Officer 9800000120 within 1 hr.,scam,en,whatsapp,digital_arrest_police,handwritten,golden_045,golden
+TRAI Alert: All your mobile numbers will be blocked in 2 hours due to illegal usage. Call desk 9800000121.,scam,en,sms,sim_block_trai,handwritten,golden_046,golden
+Airtel SIM Warning: Aapka SIM card aaj raat band kar diya jayega kyonki KYC incomplete hai. Update karein http://airtel-kyc.top,scam,hinglish,sms,sim_block_trai,handwritten,golden_047,golden
+"Jio Notice: 2 ghante mein aapka number disconnect hoga, chalu rakhne ke liye call karein 9800000122",scam,hinglish,sms,sim_block_trai,handwritten,golden_048,golden
+ट्राई सूचना: केवाईसी अधूरी होने से आपका सिम 2 घंटे में बंद हो जाएगा। अभी सत्यापित करें http://sim-kyc.cc,scam,hi,sms,sim_block_trai,handwritten,golden_049,golden
+DoT Warning: 14 fake SIMs issued on your Aadhaar. Verify identity immediately on 9800000123.,scam,en,sms,sim_block_trai,handwritten,golden_050,golden
+"Income Tax Notice: Link PAN with Aadhaar by tonight or pay Rs 10,000 fine. Click http://pan-aadhaar-link.top",scam,en,sms,aadhaar_pan_update,handwritten,golden_051,golden
+Aapka PAN card aaj raat suspend ho jayega! Turant Aadhaar se link karein http://nsdl-pan-upd.xyz,scam,hinglish,sms,aadhaar_pan_update,handwritten,golden_052,golden
+"UIDAI alert: Aapka Aadhaar biometric expire ho raha hai, bank chalu rakhne ke liye update karein http://uidai-upd.site",scam,hinglish,sms,aadhaar_pan_update,handwritten,golden_053,golden
+"आपका पैन कार्ड आज बंद हो जाएगा। 10,000 जुर्माने से बचने के लिए तुरंत लिंक खोलें http://pan-link.fun",scam,hi,sms,aadhaar_pan_update,handwritten,golden_054,golden
+NSDL Urgent: Your PAN card is flagged inactive. Re-verify bank & PAN details at http://pan-verify-in.cc,scam,en,sms,aadhaar_pan_update,handwritten,golden_055,golden
+"Income Tax Refund: Rs 18,450 ITR refund approved! Submit bank account & CVV to claim: http://it-refund-in.top",scam,en,sms,income_tax_refund,handwritten,golden_056,golden
+"Aapka Rs 14,200 ka TDS refund approve ho gaya hai, account mein lene ke liye turant verify karein http://itr-claim.cc",scam,hinglish,sms,income_tax_refund,handwritten,golden_057,golden
+ITR Refund failed due to wrong IFSC code. Update bank details in 2 hours at http://tax-refund-upd.xyz,scam,en,sms,income_tax_refund,handwritten,golden_058,golden
+"आपका 12,500 रुपये का आयकर रिफंड तैयार है। खाते में पाने के लिए अभी लिंक खोलें http://itr-pay.site",scam,hi,sms,income_tax_refund,handwritten,golden_059,golden
+"CBDT Refund Alert: Claim your pending tax refund Rs 9,800 before midnight: http://cbdt-refund.fun",scam,en,sms,income_tax_refund,handwritten,golden_060,golden
+NHAI FASTag Alert: Your FASTag is blacklisted due to missing KYC. Reactivate now at http://fastag-kyc.top,scam,en,sms,fastag,handwritten,golden_061,golden
+"Aapka FASTag aaj band ho jayega, double toll tax se bachne ke liye abhi KYC update karein http://fastag-upd.cc",scam,hinglish,sms,fastag,handwritten,golden_062,golden
+फास्टैग केवाईसी न होने पर आपका टैग ब्लैकलिस्ट किया जा रहा है। तुरंत अपडेट करें http://nhai-fastag.xyz,scam,hi,sms,fastag,handwritten,golden_063,golden
+Paytm FASTag suspended! Verify RC & recharge Rs 500 at http://fastag-recharge.site,scam,en,sms,fastag,handwritten,golden_064,golden
+FASTag wallet freeze warning: Call NHAI verification desk 9800000124 immediately.,scam,en,sms,fastag,handwritten,golden_065,golden
+Flipkart Refund Desk: Order failed or money stuck? Call toll-free executive 9800000125 for instant refund.,scam,en,whatsapp,fake_customer_care,handwritten,golden_066,golden
+PhonePe se paise kat gaye hain? Turant wapas paane ke liye customer care officer 9800000126 par call karein.,scam,hinglish,whatsapp,fake_customer_care,handwritten,golden_067,golden
+Swiggy refund helpline: Share AnyDesk code or call 9800000127 to get instant Rs 650 reversal.,scam,en,whatsapp,fake_customer_care,handwritten,golden_068,golden
+अमेज़न रिफंड हेल्पलाइन: अटका हुआ पैसा वापस पाने के लिए तुरंत कॉल करें 9800000128।,scam,hi,whatsapp,fake_customer_care,handwritten,golden_069,golden
+IndiGo ticket cancellation refund desk: Call support officer 9800000129 now.,scam,en,whatsapp,fake_customer_care,handwritten,golden_070,golden
+"Hi, I accidentally entered your phone number for my GPay verification. Please share the 6-digit OTP!",scam,en,whatsapp,otp_phishing,handwritten,golden_071,golden
+"Bhai galti se mera 6 digit OTP aapke mobile par aa gaya hai, please turant bhej do bahut urgent hai!",scam,hinglish,whatsapp,otp_phishing,handwritten,golden_072,golden
+"Delivery boy bol raha hoon sir, order cancel karne ke liye jo OTP aaya hai woh phone par bata dijiye.",scam,hinglish,whatsapp,otp_phishing,handwritten,golden_073,golden
+"सर गलती से मेरा ओटीपी आपके नंबर पर चला गया है, कृपया तुरंत 6 अंकों का कोड बता दें!",scam,hi,whatsapp,otp_phishing,handwritten,golden_074,golden
+"HDFC Fraud Desk: Share the OTP sent just now to block unauthorized Rs 49,000 transaction.",scam,en,whatsapp,otp_phishing,handwritten,golden_075,golden
+"Dear SBI Customer, A/c XX4821 debited by Rs 1,250.00 on 07-Dec-26 via UPI Ref 634019283111. Avl Bal: Rs 24,810.50.",safe,en,sms,bank_debit_credit,handwritten,golden_076,golden
+"HDFC Bank: Rs 45,000.00 credited to A/c XX9012 by NEFT from TCS LIMITED on 01-Dec-26. Avl Bal: Rs 72,400.00.",safe,en,sms,bank_debit_credit,handwritten,golden_077,golden
+Your Axis Bank Credit Card XX3317 was used for Rs 640.00 at Apollo Pharmacy Delhi. Call official number if not you.,safe,en,sms,bank_debit_credit,handwritten,golden_078,golden
+"ICICI Bank Alert: Aapke khate XX7654 se Rs 890 UPI ke zariye DMart ko debit hue hain. Balance: Rs 19,200.",safe,hinglish,sms,bank_debit_credit,handwritten,golden_079,golden
+"Kotak Bank: Aapke account XX1190 mein Rs 12,000 IMPS se credit hue hain. Dhanyavaad.",safe,hinglish,sms,bank_debit_credit,handwritten,golden_080,golden
+"एसबीआई सूचना: आपके खाते XX4821 से यूपीआई द्वारा 500 रुपये डेबिट हुए हैं। उपलब्ध शेष 18,450 रुपये।",safe,hi,sms,bank_debit_credit,handwritten,golden_081,golden
+829104 is your OTP for HDFC NetBanking login. Valid for 5 mins. Bank never calls to ask for OTP.,safe,en,sms,real_otp,handwritten,golden_082,golden
+"Use OTP 491028 to authorize Rs 1,450 payment on Flipkart using SBI Card XX9102. Never share your OTP.",safe,en,sms,real_otp,handwritten,golden_083,golden
+UIDAI: Your Aadhaar authentication OTP is 392018 valid for 10 mins. Do not disclose to anyone.,safe,en,sms,real_otp,handwritten,golden_084,golden
+Aapka Amazon delivery OTP 6129 hai. Samaan haath mein milne ke baad hi delivery partner ko batayein.,safe,hinglish,sms,real_otp,handwritten,golden_085,golden
+SBI NetBanking login ke liye OTP 738291 hai. Kripya apna OTP kisi se share na karein.,safe,hinglish,sms,real_otp,handwritten,golden_086,golden
+फ्लिपकार्ट डिलीवरी के लिए आपका ओटीपी 5820 है। पैकेट मिलने पर ही डिलीवरी बॉय को बताएं।,safe,hi,sms,real_otp,handwritten,golden_087,golden
+Amazon: Your package containing Wireless Mouse is out for delivery today. Associate Amit will call before arrival.,safe,en,sms,delivery_update,handwritten,golden_088,golden
+Swiggy: Order confirmed! Haldiram is preparing your food. Delivery partner Rahul will arrive in 25 mins.,safe,en,sms,delivery_update,handwritten,golden_089,golden
+Zomato: Your order has been picked up and is 8 mins away. Track live in the Zomato app.,safe,en,sms,delivery_update,handwritten,golden_090,golden
+Blinkit: Order delivered in 10 minutes! Thank you for ordering with Blinkit.,safe,en,sms,delivery_update,handwritten,golden_091,golden
+"Flipkart: Aapka order aaj delivery ke liye nikal gaya hai, shaam 6 baje tak pahunch jayega.",safe,hinglish,sms,delivery_update,handwritten,golden_092,golden
+India Post: Speed Post article ED901283745IN delivered successfully at South Delhi HO.,safe,en,sms,delivery_update,handwritten,golden_093,golden
+BlueDart: Shipment AWB99182734 delivered to security desk as requested. Thank you.,safe,en,sms,delivery_update,handwritten,golden_094,golden
+आपका ज़ोमैटो ऑर्डर डिलीवर हो गया है। हमारे साथ ऑर्डर करने के लिए धन्यवाद।,safe,hi,sms,delivery_update,handwritten,golden_095,golden
+Jio: Recharge of Rs 299 is successful! Enjoy unlimited calls and 1.5GB/day for 28 days.,safe,en,sms,recharge_bill_confirmation,handwritten,golden_096,golden
+Airtel Thanks: Thank you for payment of Rs 706.82 for broadband account 0114092837.,safe,en,sms,recharge_bill_confirmation,handwritten,golden_097,golden
+"Tata Power DDL: Payment of Rs 2,340 received for CA 500192837. Next bill cycle: Jan 2027.",safe,en,sms,recharge_bill_confirmation,handwritten,golden_098,golden
+NHAI FASTag: Toll deduction of Rs 95 at Delhi-Gurgaon Plaza processed. Current balance: Rs 640.,safe,en,sms,recharge_bill_confirmation,handwritten,golden_099,golden
+Vi: Aapka Rs 349 wala recharge safal raha! Validity 28 din hai.,safe,hinglish,sms,recharge_bill_confirmation,handwritten,golden_100,golden
+"BSES: Aapke bijli bill Rs 1,850 ka bhugtan prapt ho gaya hai. Dhanyavaad.",safe,hinglish,sms,recharge_bill_confirmation,handwritten,golden_101,golden
+एयरटेल: आपका 299 रुपये का रिचार्ज सफल हो गया है। धन्यवाद।,safe,hi,sms,recharge_bill_confirmation,handwritten,golden_102,golden
+"HDFC Home Loan: Your monthly EMI of Rs 28,500 is scheduled for auto-debit on 10-Dec-26. Keep sufficient balance.",safe,en,sms,emi_reminder,handwritten,golden_103,golden
+"ICICI Bank: Thank you for timely payment of Rs 4,200 EMI for loan account XX5512.",safe,en,sms,emi_reminder,handwritten,golden_104,golden
+"Bajaj Finserv Reminder: Aapki mahine ki EMI Rs 3,150 5 tareekh ko auto-debit hogi.",safe,hinglish,sms,emi_reminder,handwritten,golden_105,golden
+Apollo Clinic: Appointment confirmed with Dr. Verma tomorrow at 11:00 AM. Please arrive 10 mins early.,safe,en,whatsapp,appointment_reminder,handwritten,golden_106,golden
+IRCTC: PNR 2819203847 Train 12004 Shatabdi Express Coach C2 Seat 45 Confirmed. Happy Journey!,safe,en,sms,appointment_reminder,handwritten,golden_107,golden
+Passport Seva Kendra: Appointment booked for 14-Dec-26 at 10:30 AM. Bring original Aadhaar and PAN.,safe,en,sms,appointment_reminder,handwritten,golden_108,golden
+Kal subah 10 baje Dr. Gupta ke clinic par aapka dental checkup confirmed hai.,safe,hinglish,whatsapp,appointment_reminder,handwritten,golden_109,golden
+"EPFO: Monthly PF contribution of Rs 3,600 credited to member ID DLCPM1029384 for Nov 2026.",safe,en,sms,govt_notice,handwritten,golden_110,golden
+MyGov: National Cyber Crime Helpline is 1930. Always verify bank alerts inside official bank apps.,safe,en,sms,govt_notice,handwritten,golden_111,golden
+DigiLocker: Your vehicle RC has been saved to your official DigiLocker account.,safe,en,sms,govt_notice,handwritten,golden_112,golden
+Janahit mein jaari: Online fraud hone par turant 1930 par call karein ya cybercrime.gov.in par report karein.,safe,hinglish,sms,govt_notice,handwritten,golden_113,golden
+Myntra End of Reason Sale: Extra 15% off on winter wear inside the official Myntra app till Sunday.,safe,en,sms,legitimate_promo,handwritten,golden_114,golden
+BookMyShow: Buy 1 Get 1 movie ticket offer active on your RuPay card inside the BookMyShow app.,safe,en,sms,legitimate_promo,handwritten,golden_115,golden
+"BigBasket par aaj fresh fruits aur groceries par achha discount hai, app par check kar lena.",safe,hinglish,whatsapp,legitimate_promo,handwritten,golden_116,golden
+"Bhai aaj shaam 6 baje chai peene milte hain, free ho toh message karna.",safe,hinglish,whatsapp,casual_hinglish_chat,handwritten,golden_117,golden
+Mummy ne bola hai ghar aate waqt dahi aur bread lete aana.,safe,hinglish,whatsapp,casual_hinglish_chat,handwritten,golden_118,golden
+Yaar kal ki class ke notes ki photo WhatsApp par bhej de please.,safe,hinglish,whatsapp,casual_hinglish_chat,handwritten,golden_119,golden
+"Traffic bahut zyada hai aaj metro se aa raha hoon, 15 minute mein pahunchunga.",safe,hinglish,whatsapp,casual_hinglish_chat,handwritten,golden_120,golden
+"Happy Birthday Amit! Party kab de raha hai bhai, sab wait kar rahe hain.",safe,hinglish,whatsapp,casual_hinglish_chat,handwritten,golden_121,golden
+"Phone charge par lagaya tha isliye call nahi utha paya, abhi free hoon baat karein?",safe,hinglish,whatsapp,casual_hinglish_chat,handwritten,golden_122,golden
+"Aaj dinner mein rajma chawal bana hai ghar par, jaldi aa ja bhai.",safe,hinglish,whatsapp,casual_hinglish_chat,handwritten,golden_123,golden
+"Boss ne 4 baje team call rakhi hai, Zoom link calendar invite mein check kar lena.",safe,hinglish,whatsapp,casual_hinglish_chat,handwritten,golden_124,golden
+Match dekh raha hai kya? Last 2 over mein 24 run chahiye India ko!,safe,hinglish,whatsapp,casual_hinglish_chat,handwritten,golden_125,golden
+"Tera umbrella meri car mein reh gaya tha kal, Monday ko office mein wapas kar dunga.",safe,hinglish,whatsapp,casual_hinglish_chat,handwritten,golden_126,golden
+Kal subah kitne baje nikalna hai airport ke liye? Cab main book kar lunga.,safe,hinglish,whatsapp,casual_hinglish_chat,handwritten,golden_127,golden
+"Arre Priya, bahut din ho gaye mile hue! Is weekend coffee par chalein?",safe,hinglish,whatsapp,casual_hinglish_chat,handwritten,golden_128,golden
+"Aaj mausam bada suhana hai, sham ko walk par chalte hain.",safe,hinglish,whatsapp,casual_hinglish_chat,handwritten,golden_129,golden
+"Maine naya headphones order kiya hai Amazon se, kal tak aa jayega.",safe,hinglish,whatsapp,casual_hinglish_chat,handwritten,golden_130,golden
+"Bhai excel sheet update karke mail kar di hai, ek baar check kar lena.",safe,hinglish,whatsapp,casual_hinglish_chat,handwritten,golden_131,golden
+Aunty ki tabiyat ab kaisi hai? Kal hospital se discharge ho gayi kya?,safe,hinglish,whatsapp,casual_hinglish_chat,handwritten,golden_132,golden
+Dukaan abhi khuli hai kya? Mujhe ek notebook aur pen chahiye tha.,safe,hinglish,whatsapp,casual_hinglish_chat,handwritten,golden_133,golden
+Good morning! Aaj gym chalna hai ya rest day rakhna hai?,safe,hinglish,whatsapp,casual_hinglish_chat,handwritten,golden_134,golden
+"Trip ki saari photos Google Drive par upload kar di hain, link check kar lo.",safe,hinglish,whatsapp,casual_hinglish_chat,handwritten,golden_135,golden
+"Neend aa rahi hai yaar, ab sone ja raha hoon. Kal subah milte hain!",safe,hinglish,whatsapp,casual_hinglish_chat,handwritten,golden_136,golden
+"भाई आज शाम 6 बजे चाय पर मिलते हैं, खाली हो तो बताना।",safe,hi,whatsapp,casual_hinglish_chat,handwritten,golden_137,golden
+मम्मी ने कहा है घर आते समय दूध और सब्ज़ी लेते आना।,safe,hi,whatsapp,casual_hinglish_chat,handwritten,golden_138,golden
+"आज ट्रैफिक बहुत ज्यादा है, पहुंचने में 20 मिनट लगेंगे।",safe,hi,whatsapp,casual_hinglish_chat,handwritten,golden_139,golden
+"कल की मीटिंग सुबह 10 बजे है, समय पर आ जाना।",safe,hi,whatsapp,casual_hinglish_chat,handwritten,golden_140,golden
+जन्मदिन की हार्दिक शुभकामनाएं! शाम को पार्टी करते हैं।,safe,hi,whatsapp,casual_hinglish_chat,handwritten,golden_141,golden
+"Hey, are we still on for lunch at 1:30 PM near Connaught Place?",safe,en,whatsapp,casual_hinglish_chat,handwritten,golden_142,golden
+Just reached home safely. Let me know once you reach yours.,safe,en,whatsapp,casual_hinglish_chat,handwritten,golden_143,golden
+Please share the meeting agenda before 3 PM so the team can review it.,safe,en,whatsapp,casual_hinglish_chat,handwritten,golden_144,golden
+Happy Diwali to you and your family! Wishing you health and happiness.,safe,en,whatsapp,casual_hinglish_chat,handwritten,golden_145,golden
+"Running 10 minutes late because of rain, please start the call without me.",safe,en,whatsapp,casual_hinglish_chat,handwritten,golden_146,golden
+Can you pick up the laundry on your way back from work today?,safe,en,whatsapp,casual_hinglish_chat,handwritten,golden_147,golden
+"Got my salary credited today, treating everyone to samosas in the evening!",safe,en,whatsapp,casual_hinglish_chat,handwritten,golden_148,golden
+"Remember to carry your umbrella today, heavy showers predicted in the afternoon.",safe,en,whatsapp,casual_hinglish_chat,handwritten,golden_149,golden
+"Thanks for helping out with the deployment yesterday, saved us hours!",safe,en,whatsapp,casual_hinglish_chat,handwritten,golden_150,golden

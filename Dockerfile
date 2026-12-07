@@ -20,10 +20,11 @@ COPY api/ ./api/
 COPY index.html ./index.html
 COPY data/processed/train.csv ./data/processed/train.csv
 
-# Build and serialize baseline_pipeline.pkl inside the image
+# Build baseline fallback and include calibrated scamlens_v2.0.joblib
 RUN mkdir -p ./models \
-    && python -m src.models.baseline \
-    && chown -R user:user /app
+    && python -m src.models.baseline
+COPY models/scamlens_v2.0.joblib ./models/scamlens_v2.0.joblib
+RUN chown -R user:user /app
 
 USER user
 

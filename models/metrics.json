@@ -1,0 +1,512 @@
+{
+  "model_path": "models/scamlens_v2.0.joblib",
+  "decision_threshold": 0.48,
+  "baseline_test": {
+    "threshold": 0.5,
+    "precision": 0.8088,
+    "recall": 0.9789,
+    "f1_scam": 0.8858,
+    "macro_f1": 0.8936,
+    "fpr": 0.1671,
+    "pr_auc": 0.9857,
+    "brier": 0.0762,
+    "ece": 0.1523,
+    "cm": {
+      "tp": 880,
+      "fp": 208,
+      "tn": 1037,
+      "fn": 19
+    },
+    "support": 2144
+  },
+  "validation": {
+    "threshold": 0.48,
+    "precision": 0.9961,
+    "recall": 0.9898,
+    "f1_scam": 0.9929,
+    "macro_f1": 0.9942,
+    "fpr": 0.0025,
+    "pr_auc": 0.9983,
+    "brier": 0.0053,
+    "ece": 0.0032,
+    "cm": {
+      "tp": 773,
+      "fp": 3,
+      "tn": 1204,
+      "fn": 8
+    },
+    "support": 1988
+  },
+  "frozen_test": {
+    "threshold": 0.48,
+    "precision": 0.9966,
+    "recall": 0.9922,
+    "f1_scam": 0.9944,
+    "macro_f1": 0.9952,
+    "fpr": 0.0024,
+    "pr_auc": 0.9998,
+    "brier": 0.0036,
+    "ece": 0.0056,
+    "cm": {
+      "tp": 892,
+      "fp": 3,
+      "tn": 1242,
+      "fn": 7
+    },
+    "support": 2144
+  },
+  "frozen_test_slices": {
+    "language": {
+      "en": {
+        "n": 1108,
+        "macro_f1": 0.9892,
+        "recall": 0.9787,
+        "fpr": 0.0039
+      },
+      "hi": {
+        "n": 180,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0
+      },
+      "hinglish": {
+        "n": 856,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0
+      }
+    },
+    "channel": {
+      "sms": {
+        "n": 1354,
+        "macro_f1": 0.9921,
+        "recall": 0.986,
+        "fpr": 0.0035
+      },
+      "whatsapp": {
+        "n": 790,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0
+      }
+    },
+    "category": {
+      "aadhaar_pan_update": {
+        "n": 47,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": null
+      },
+      "appointment_reminder": {
+        "n": 25,
+        "macro_f1": 1.0,
+        "recall": null,
+        "fpr": 0.0
+      },
+      "bank_alert": {
+        "n": 2,
+        "macro_f1": 1.0,
+        "recall": null,
+        "fpr": 0.0
+      },
+      "bank_debit_credit": {
+        "n": 50,
+        "macro_f1": 1.0,
+        "recall": null,
+        "fpr": 0.0
+      },
+      "bank_otp": {
+        "n": 1,
+        "macro_f1": 0.0,
+        "recall": null,
+        "fpr": 1.0
+      },
+      "casual_hinglish_chat": {
+        "n": 315,
+        "macro_f1": 1.0,
+        "recall": null,
+        "fpr": 0.0
+      },
+      "delivery_tracking": {
+        "n": 2,
+        "macro_f1": 0.3333,
+        "recall": null,
+        "fpr": 0.5
+      },
+      "delivery_update": {
+        "n": 31,
+        "macro_f1": 1.0,
+        "recall": null,
+        "fpr": 0.0
+      },
+      "digital_arrest_police": {
+        "n": 72,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": null
+      },
+      "electricity": {
+        "n": 5,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": null
+      },
+      "electricity_cutoff": {
+        "n": 55,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": null
+      },
+      "emi_reminder": {
+        "n": 27,
+        "macro_f1": 1.0,
+        "recall": null,
+        "fpr": 0.0
+      },
+      "fake_customer_care": {
+        "n": 47,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": null
+      },
+      "fake_kyc_bank_block": {
+        "n": 70,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": null
+      },
+      "fastag": {
+        "n": 50,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": null
+      },
+      "gov_service": {
+        "n": 1,
+        "macro_f1": 0.0,
+        "recall": null,
+        "fpr": 1.0
+      },
+      "govt_notice": {
+        "n": 24,
+        "macro_f1": 1.0,
+        "recall": null,
+        "fpr": 0.0
+      },
+      "income_tax_refund": {
+        "n": 56,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": null
+      },
+      "investment_crypto_tip": {
+        "n": 62,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": null
+      },
+      "job_offer": {
+        "n": 3,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": null
+      },
+      "kyc_bank": {
+        "n": 10,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": null
+      },
+      "legitimate_promo": {
+        "n": 17,
+        "macro_f1": 1.0,
+        "recall": null,
+        "fpr": 0.0
+      },
+      "loan_app_threat": {
+        "n": 45,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": null
+      },
+      "lottery_kbc": {
+        "n": 70,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": null
+      },
+      "otp_phishing": {
+        "n": 35,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": null
+      },
+      "parcel_customs": {
+        "n": 3,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": null
+      },
+      "parcel_customs_fee": {
+        "n": 35,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": null
+      },
+      "part_time_job_task": {
+        "n": 42,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": null
+      },
+      "real_otp": {
+        "n": 43,
+        "macro_f1": 1.0,
+        "recall": null,
+        "fpr": 0.0
+      },
+      "recharge_bill_confirmation": {
+        "n": 27,
+        "macro_f1": 1.0,
+        "recall": null,
+        "fpr": 0.0
+      },
+      "sim_block_trai": {
+        "n": 65,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": null
+      },
+      "uci_ham": {
+        "n": 679,
+        "macro_f1": 1.0,
+        "recall": null,
+        "fpr": 0.0
+      },
+      "uci_spam": {
+        "n": 85,
+        "macro_f1": 0.4785,
+        "recall": 0.9176,
+        "fpr": null
+      },
+      "upi_cashback": {
+        "n": 2,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": null
+      },
+      "upi_cashback_collect": {
+        "n": 40,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": null
+      },
+      "utility_receipt": {
+        "n": 1,
+        "macro_f1": 1.0,
+        "recall": null,
+        "fpr": 0.0
+      }
+    }
+  },
+  "frozen_golden": {
+    "threshold": 0.48,
+    "precision": 0.974,
+    "recall": 1.0,
+    "f1_scam": 0.9868,
+    "macro_f1": 0.9867,
+    "fpr": 0.0267,
+    "pr_auc": 1.0,
+    "brier": 0.0074,
+    "ece": 0.0323,
+    "cm": {
+      "tp": 75,
+      "fp": 2,
+      "tn": 73,
+      "fn": 0
+    },
+    "support": 150
+  },
+  "frozen_golden_slices": {
+    "language": {
+      "en": {
+        "n": 68,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0
+      },
+      "hi": {
+        "n": 24,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0
+      },
+      "hinglish": {
+        "n": 58,
+        "macro_f1": 0.9655,
+        "recall": 1.0,
+        "fpr": 0.0645
+      }
+    },
+    "channel": {
+      "sms": {
+        "n": 71,
+        "macro_f1": 0.9859,
+        "recall": 1.0,
+        "fpr": 0.0263
+      },
+      "whatsapp": {
+        "n": 79,
+        "macro_f1": 0.9873,
+        "recall": 1.0,
+        "fpr": 0.027
+      }
+    },
+    "category": {
+      "aadhaar_pan_update": {
+        "n": 5,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": null
+      },
+      "appointment_reminder": {
+        "n": 4,
+        "macro_f1": 1.0,
+        "recall": null,
+        "fpr": 0.0
+      },
+      "bank_debit_credit": {
+        "n": 6,
+        "macro_f1": 1.0,
+        "recall": null,
+        "fpr": 0.0
+      },
+      "casual_hinglish_chat": {
+        "n": 34,
+        "macro_f1": 0.4925,
+        "recall": null,
+        "fpr": 0.0294
+      },
+      "delivery_update": {
+        "n": 8,
+        "macro_f1": 1.0,
+        "recall": null,
+        "fpr": 0.0
+      },
+      "digital_arrest_police": {
+        "n": 5,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": null
+      },
+      "electricity_cutoff": {
+        "n": 5,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": null
+      },
+      "emi_reminder": {
+        "n": 3,
+        "macro_f1": 1.0,
+        "recall": null,
+        "fpr": 0.0
+      },
+      "fake_customer_care": {
+        "n": 5,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": null
+      },
+      "fake_kyc_bank_block": {
+        "n": 5,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": null
+      },
+      "fastag": {
+        "n": 5,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": null
+      },
+      "govt_notice": {
+        "n": 4,
+        "macro_f1": 0.4286,
+        "recall": null,
+        "fpr": 0.25
+      },
+      "income_tax_refund": {
+        "n": 5,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": null
+      },
+      "investment_crypto_tip": {
+        "n": 5,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": null
+      },
+      "legitimate_promo": {
+        "n": 3,
+        "macro_f1": 1.0,
+        "recall": null,
+        "fpr": 0.0
+      },
+      "loan_app_threat": {
+        "n": 5,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": null
+      },
+      "lottery_kbc": {
+        "n": 5,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": null
+      },
+      "otp_phishing": {
+        "n": 5,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": null
+      },
+      "parcel_customs_fee": {
+        "n": 5,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": null
+      },
+      "part_time_job_task": {
+        "n": 5,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": null
+      },
+      "real_otp": {
+        "n": 6,
+        "macro_f1": 1.0,
+        "recall": null,
+        "fpr": 0.0
+      },
+      "recharge_bill_confirmation": {
+        "n": 7,
+        "macro_f1": 1.0,
+        "recall": null,
+        "fpr": 0.0
+      },
+      "sim_block_trai": {
+        "n": 5,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": null
+      },
+      "upi_cashback_collect": {
+        "n": 5,
+        "macro_f1": 1.0,
+        "recall": 1.0,
+        "fpr": null
+      }
+    }
+  }
+}

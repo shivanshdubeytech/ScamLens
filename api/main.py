@@ -13,7 +13,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from sklearn.pipeline import Pipeline
 
 from api.schemas import HealthResponse, PredictRequest, PredictResponse
-from src.models.baseline import load_baseline_model
+from src.models.baseline import load_active_model
 from src.models.explain import predict_and_explain
 
 APP_VERSION = "0.1.0"
@@ -29,11 +29,11 @@ if not logger.handlers:
 
 
 def _load_model_safely() -> Optional[Pipeline]:
-    """Attempt to load the trained baseline pipeline; return None if unavailable."""
+    """Attempt to load the active ScamLens pipeline; return None if unavailable."""
     try:
-        return load_baseline_model()
+        return load_active_model()
     except FileNotFoundError:
-        logger.warning("Baseline model artifact not found; API running in degraded mode.")
+        logger.warning("ScamLens model artifact not found; API running in degraded mode.")
         return None
 
 

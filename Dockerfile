@@ -19,12 +19,14 @@ COPY src/ ./src/
 COPY api/ ./api/
 COPY index.html ./index.html
 COPY data/processed/train.csv ./data/processed/train.csv
+COPY data/frozen/ ./data/frozen/
+COPY data/FROZEN.md ./data/FROZEN.md
 
-# Build baseline fallback and include calibrated scamlens_v2.0.joblib
+# Build baseline fallback and calibrated scamlens_v2.0.joblib inside the image
 RUN mkdir -p ./models \
-    && python -m src.models.baseline
-COPY models/scamlens_v2.0.joblib ./models/scamlens_v2.0.joblib
-RUN chown -R user:user /app
+    && python -m src.models.baseline \
+    && python -m src.models.train_v2 \
+    && chown -R user:user /app
 
 USER user
 

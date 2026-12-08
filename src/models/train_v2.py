@@ -407,6 +407,7 @@ def run_pipeline() -> None:
     }
     METRICS_JSON_PATH.write_text(json.dumps(metrics_payload, indent=2), encoding="utf-8")
 
+    MODEL_CARD_PATH.parent.mkdir(parents=True, exist_ok=True)
     MODEL_CARD_PATH.write_text(
         f"""# ScamLens v2.0 Model Card
 

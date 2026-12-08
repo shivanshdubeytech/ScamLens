@@ -45,11 +45,8 @@ SEED = 42
 
 
 def _sha256(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as f:
-        for chunk in iter(lambda: f.read(65536), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    """Compute SHA-256 over LF-normalized file bytes so Windows/Linux checkouts match."""
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def verify_frozen_hashes() -> None:

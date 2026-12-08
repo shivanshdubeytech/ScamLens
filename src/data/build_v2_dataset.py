@@ -174,11 +174,7 @@ from src.data.build_v2_dataset_catalog import GOLDEN_MESSAGES, SAFE_TEMPLATES, S
 
 
 def _file_sha256(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as f:
-        for chunk in iter(lambda: f.read(65536), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def generate_synthetic_rows(rng: random.Random) -> List[Dict[str, str]]:

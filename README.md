@@ -1,5 +1,7 @@
 # ScamLens: Indian Scam Message Detector
 
+**Live App:** [https://scamlens-beige-production.up.railway.app](https://scamlens-beige-production.up.railway.app) · **API Docs:** [/docs](https://scamlens-beige-production.up.railway.app/docs)
+
 ScamLens is an explainable machine learning web application that screens English and Hinglish SMS/WhatsApp messages for Indian financial fraud including fake KYC/YONO alerts, electricity disconnection threats, UPI cashback lures, part-time job traps, and parcel customs extortion returning a **Scam / Safe** verdict, confidence score, and highlighted suspicious words without storing or logging user messages.
 
 ---
